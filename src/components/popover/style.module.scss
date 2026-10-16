@@ -1,0 +1,16 @@
+.container {
+  margin-right: 0 !important;
+}
+
+.overlay {
+  :global {
+    .ant-popover-inner {
+      padding: 16px;
+      max-width: 340px;
+    }
+
+    .ant-popover-inner-content {
+      color: var(--gray-900);
+    }
+  }
+}

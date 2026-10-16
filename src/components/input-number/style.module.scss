@@ -1,0 +1,42 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  :global {
+    .ant-input-group-addon {
+      cursor: pointer;
+    }
+
+    .ant-input-status-error {
+      border-color: var(--red-2) !important;
+    }
+
+    .ant-input-group-wrapper-status-error .ant-input-group-addon {
+      color: var(--red-2);
+      border-color: var(--red-2);
+    }
+
+    .ant-input-disabled {
+      opacity: 0.6;
+      background-color: var(--white);
+    }
+  }
+}
+
+.content {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--black-3);
+  @include font-size(14px);
+
+  &::placeholder {
+    font-weight: 400;
+    color: var(--text-4);
+  }
+
+  &:focus {
+    box-shadow: unset;
+  }
+}

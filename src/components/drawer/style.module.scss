@@ -1,0 +1,21 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  position: relative;
+
+  :global {
+    .ant-drawer-header {
+      gap: 16px;
+    }
+
+    .ant-drawer-header-title {
+      gap: 8px;
+      height: 36px;
+    }
+
+    .ant-drawer-title {
+      @include typo(1.4rem, 600);
+      color: var(--text-10);
+    }
+  }
+}

@@ -1,0 +1,144 @@
+$colors: (
+  primary: #123e6b,
+  white: #fff,
+  black: #000,
+  background: #f9fafb,
+
+  primary-1: #eaf1fb,
+  primary-2: #cfe0f2,
+  primary-3: #a5c4e4,
+  primary-4: #6f9ed1,
+  primary-5: #1a4f8b,
+  primary-6: #123e6b,
+  primary-7: #103c68,
+  primary-8: #0e3358,
+  primary-9: #0b2a49,
+  primary-10: #08213a,
+
+  second-1: #fdf8ea,
+  second-2: #f7edcb,
+  second-3: #efdd9e,
+  second-4: #e0c568,
+  second-5: #c9a227,
+  second-6: #aa8620,
+  second-7: #8f701b,
+  second-8: #745a16,
+  second-9: #5a4712,
+  second-10: #45360d,
+
+  black-1: #ededed,
+  black-2: #b3b3b3,
+  black-3: #b3b3b3,
+  black-4: #909090,
+  black-5: #6f6f6f,
+  black-6: #4f4f4f,
+  black-7: #434343,
+  black-8: #383838,
+  black-9: #2d2d2d,
+  black-10: #242424,
+  black-11: #eaebec,
+
+  text-1: #eaebee,
+  text-2: #cccfd5,
+  text-3: #a3a9b4,
+  text-4: #798291,
+  text-5: #505c70,
+  text-6: #2a3850,
+  text-7: #243044,
+  text-8: #1e2839,
+  text-9: #18202e,
+  text-10: #131924,
+
+  green-1: #caf1e0,
+  green-2: #caf1e0,
+  green-3: #1f6740,
+  green-4: #008f5d,
+  green-5: #58ad53,
+  green-6: #21a425,
+
+  red: #d93d46,
+  red-1: #fbdedc,
+  red-2: #ea3829,
+  red-3: #9d241e,
+  red-4: #ea3829,
+  red-5: #ea503d,
+
+  orange-1: #f6e6d6,
+  orange-2: #f6e6d6,
+  orange-3: #a75d16,
+  orange-4: #f68524,
+  orange-5: #f79c23,
+  orange-6: #ef4444,
+
+  violet-1: #7800a3,
+  violet-2: #f5d9ff,
+
+  blue-1: #c6ddfc,
+  blue-2: '#3892F3',
+  blue-3: '#3D68AF',
+  blue-4: #3d68af,
+  blue-5: #4594f1,
+  blue-6: #2d9cdb,
+  blue-8: #004472,
+  blue-9: #184eb0,
+  custom-blue-1: #ebf2ff,
+  custom-blue-2: #cfe0ff,
+  custom-blue-3: #b6d0ff,
+
+  surface: #f0f0f0,
+  surface-1: #fcfdfd,
+  surface-2: #f5f7f9,
+  surface-3: #f0f3f6,
+  surface-4: #f9fafb,
+  surface-5: #f2f4f7,
+  surface-6: #ebeef2,
+  surface-7: #f6f8f9,
+  surface-8: #e5eaef,
+
+  cyan-1: #e8fbfc,
+  cyan-2: #dff9ff,
+  cyan-3: #97ebf2,
+  cyan-4: #41bad3,
+  cyan-5: #00d1e0,
+  cyan-6: #00bac7,
+  cyan-7: #009da8,
+  cyan-8: #1badcc,
+  cyan-9: #00646b,
+
+  gray-1: #ffffff,
+  gray-2: #1c1c1c,
+  gray-3: #eaecef,
+  gray-4: #e5e8ec,
+  gray-5: #bec3c94c,
+  gray-6: #8b979e,
+  gray-7: #6e7a83,
+  gray-8: #68747d,
+  gray-9: #2f3137,
+  gray-10: #000000,
+  gray-11: #d5d5d5,
+  gray-12: #f3f3f3,
+
+  purple-1: #f5d9ff,
+  purple-2: #7800a3,
+
+  aqua-1: #d1f7f8,
+
+  yellow-1: #d3cb0026,
+  yellow-2: #9b9500
+);
+
+:root {
+  @each $color, $value in $colors {
+    --#{"#{$color}"}: #{$value};
+  }
+}
+
+@each $color, $value in $colors {
+  .color-#{'#{$color}'} {
+    color: $value;
+  }
+
+  .bg-#{'#{$color}'} {
+    background-color: $value;
+  }
+}

@@ -1,0 +1,43 @@
+@import 'src/styles/_typography.scss';
+
+.content {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--black-3);
+  box-shadow: unset;
+
+  &:focus {
+    box-shadow: unset;
+  }
+
+  &:hover {
+    border-color: var(--primary) !important;
+  }
+
+  input {
+    &::placeholder {
+      font-weight: 400;
+      color: var(--text-4);
+    }
+
+    &:focus {
+      box-shadow: unset;
+    }
+  }
+
+  svg {
+    path {
+      fill: var(--black);
+    }
+  }
+
+  :global {
+    .ant-input-group-addon {
+      cursor: pointer;
+    }
+
+    .ant-input-prefix {
+      margin-inline-end: 8px;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  > :not(caption) > * > * {
+    padding: unset !important;
+  }
+
+  :global {
+    .ant-table {
+      @include font-size(14px);
+    }
+
+    .ant-table-body {
+      scrollbar-color: var(--text-2) transparent;
+    }
+
+    .ant-table-thead {
+      tr {
+        th {
+          border-start-end-radius: unset !important;
+          border-start-start-radius: unset !important;
+          padding: 16px 12px;
+          color: var(--text-10);
+          font-weight: 600;
+          font-size: 14px;
+          background: var(--white);
+          border-top: 1px solid var(--surface-3);
+          border-bottom: 1px solid var(--surface-3);
+
+          &::before {
+            width: 0px !important;
+          }
+
+          span.ant-table-column-title {
+            width: max-content;
+          }
+        }
+
+        td {
+          max-width: 10px;
+          width: 10px;
+          border-start-end-radius: unset !important;
+          border-start-start-radius: unset !important;
+          padding: 16px 12px;
+          color: var(--text-10);
+          font-weight: 500;
+          background: var(--white);
+          border-top: 1px solid var(--surface-3);
+          border-bottom: 1px solid var(--surface-3);
+
+          &::before {
+            width: 0px !important;
+          }
+        }
+      }
+    }
+
+    .ant-table-tbody {
+      tr td {
+        color: var(--text-10);
+        padding: 12px 12px;
+        z-index: 1;
+      }
+
+      .ant-table-placeholder {
+        td {
+          color: var(--text-2) !important;
+        }
+      }
+    }
+
+    .ant-table-wrapper .ant-table-column-sorter-up.active,
+    .ant-table-wrapper .ant-table-column-sorter-down.active {
+      color: var(--black);
+    }
+  }
+}
+
+.surfaceColor {
+  td {
+    background: var(--background-row-table) !important;
+  }
+}
+
+.pagination {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 24px;
+
+  :global {
+    .ant-pagination-options {
+      display: none;
+    }
+
+    .ant-pagination-item-active {
+      border: unset;
+      background: var(--background);
+
+      a {
+        color: var(--primary) !important;
+      }
+    }
+
+    ul.ant-pagination {
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.paginationShow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-6);
+  font-weight: 300;
+
+  > div:nth-of-type(1) {
+    color: var(--text-6);
+  }
+}

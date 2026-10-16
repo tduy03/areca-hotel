@@ -1,0 +1,21 @@
+.container {
+  color: var(--text-10);
+}
+
+.body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.action {
+  padding: 16px;
+  background: var(--white);
+  border-top: 1px solid var(--surface-8);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+}
