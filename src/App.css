@@ -1,0 +1,94 @@
+/* =============================================
+   App.css - Additional styles (tabs, lightbox, rooms-tabs)
+   ============================================= */
+
+/* Rooms Tabs */
+.rooms-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.room-tab {
+  padding: 10px 24px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 30px;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.room-tab:hover {
+  background: rgba(255,255,255,0.18);
+  color: var(--white);
+}
+.room-tab.active {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.lightbox-inner {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+.lightbox-inner img {
+  max-height: 80vh;
+  width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+.lightbox-inner p {
+  color: rgba(255,255,255,0.8);
+  font-size: 15px;
+  margin-top: 16px;
+  font-weight: 500;
+}
+.lightbox-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.2);
+  line-height: 1;
+}
+.lightbox-close:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* App reset */
+#root {
+  min-height: 100vh;
+}

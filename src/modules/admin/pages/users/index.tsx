@@ -137,7 +137,12 @@ const Users = () => {
       <div className="page-heading">
         <div>
           <h1>Quản lý người dùng</h1>
-          {/* <p>Quản lý danh sách tài khoản, phân quyền và trạng thái hoạt động.</p> */}
+          <p>Hệ thống quản lý tài khoản nhân sự, phân quyền vai trò và trạng thái hoạt động tại Areca Resort & Spa.</p>
+        </div>
+        <div className="page-heading-stats">
+          <span className="resort-badge-pill">
+            Tổng tài khoản: <strong>{total}</strong>
+          </span>
         </div>
       </div>
 

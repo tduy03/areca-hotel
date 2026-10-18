@@ -3,5 +3,10 @@ export type AdminSection =
   | 'users'
   | 'permissions'
   | 'logs'
+  | 'hotel-management'
+  | 'room-types'
+  | 'rooms'
+  | 'room-prices'
+  | 'room-calendar'
 
 export type AdminPathSection = AdminSection

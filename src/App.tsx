@@ -3,6 +3,7 @@ import { Provider } from 'react-redux'
 import { Router } from 'react-router-dom'
 import { App as AntdApp, ConfigProvider } from 'antd'
 import { PersistGate } from 'redux-persist/integration/react'
+import './styles'
 
 import { createBrowserHistory } from 'history'
 import { theme } from './constants/theme'

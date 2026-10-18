@@ -1,6 +1,10 @@
 import { FC } from 'react'
-import { LogoutOutlined } from '@ant-design/icons'
-import { Button } from 'antd'
+import {
+  CrownOutlined,
+  HomeOutlined,
+  LogoutOutlined
+} from '@ant-design/icons'
+import { Button, Tooltip } from 'antd'
 import { useSelector } from 'react-redux'
 import { getProfile } from 'src/store/selectors'
 import { AdminSection } from '../constants/admin-menu'
@@ -8,60 +12,85 @@ import AdminNavigation from './AdminNavigation'
 
 interface AdminSidebarProps {
   activeSection: AdminSection
-  onChangeSection: (
-    section: AdminSection
-  ) => void
+  onChangeSection: (section: AdminSection) => void
   onLogout: () => void
+  collapsed?: boolean
 }
 
 const AdminSidebar: FC<AdminSidebarProps> = ({
   activeSection,
   onChangeSection,
-  onLogout
+  onLogout,
+  collapsed = false
 }) => {
   const profile = useSelector(getProfile)
-  const displayName = profile?.fullName || profile?.name || profile?.userName || 'Người dùng'
-  const roleName = profile?.roles?.[0]?.name || profile?.role || 'Chưa có vai trò'
+  const displayName = profile?.fullName || profile?.name || profile?.userName || 'Quản trị viên'
+  const roleName = profile?.roles?.[0]?.name || profile?.role || 'Quản lý vận hành'
   const initials = displayName
     .split(' ')
     .filter(Boolean)
     .slice(-2)
     .map((part) => part[0])
     .join('')
-    .toUpperCase()
+    .toUpperCase() || 'AR'
 
   return (
-    <aside>
+    <aside className={`admin-sidebar ${collapsed ? 'is-collapsed' : ''}`}>
+      {/* Brand Header */}
       <div className="brand">
-        <span className="brand__mark">VH</span>
-        <div className="brand__text">
-          <b>VDCD HOTEL</b>
-          <small>Quản trị khách sạn</small>
+        <div className="brand__mark" title="Areca Resort & Spa">
+          <CrownOutlined/>
         </div>
+        {!collapsed && (
+          <div className="brand__text">
+            <b>Areca Resort</b>
+            <small>HỆ THỐNG QUẢN TRỊ 5 SAO</small>
+          </div>
+        )}
       </div>
 
-      <AdminNavigation
-        activeSection={activeSection}
-        onChangeSection={onChangeSection}
-      />
+      {/* Quick link to website */}
+      <div className="sidebar-shortcut">
+        <Tooltip title={collapsed ? 'Trang chủ khách sạn' : ''} placement="right">
+          <a href="/" className="sidebar-home-btn" title="Chuyển về trang chủ khách sạn">
+            <HomeOutlined/>
+            {!collapsed && <span>Trang chủ khách sạn</span>}
+          </a>
+        </Tooltip>
+      </div>
 
+      {/* Navigation menu */}
+      <div className="sidebar-nav-container">
+        {!collapsed && <div className="sidebar-nav-title">DANH MỤC QUẢN TRỊ</div>}
+        <AdminNavigation
+          activeSection={activeSection}
+          onChangeSection={onChangeSection}
+          collapsed={collapsed}
+        />
+      </div>
+
+      {/* Profile & Logout Footer */}
       <div className="admin-profile">
-        <span>{initials}</span>
+        <Tooltip title={collapsed ? `${displayName} (${roleName})` : ''} placement="right">
+          <span className="admin-profile__avatar">{initials}</span>
+        </Tooltip>
 
-        <div>
-          <b>{displayName}</b>
-          <small>{roleName}</small>
-        </div>
+        {!collapsed && (
+          <div className="admin-profile__meta">
+            <b title={displayName}>{displayName}</b>
+            <small>{roleName}</small>
+          </div>
+        )}
 
-        <Button
-          type="text"
-          icon={<LogoutOutlined/>}
-          aria-label="Đăng xuất"
-          title="Đăng xuất"
-          onClick={onLogout}
-        >
-          Đăng xuất
-        </Button>
+        <Tooltip title="Đăng xuất khỏi hệ thống">
+          <Button
+            type="text"
+            icon={<LogoutOutlined/>}
+            aria-label="Đăng xuất"
+            onClick={onLogout}
+            className="admin-profile__logout"
+          />
+        </Tooltip>
       </div>
     </aside>
   )

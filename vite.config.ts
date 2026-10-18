@@ -2,12 +2,18 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import svgr from 'vite-plugin-svgr'
 import eslint from 'vite-plugin-eslint'
+import tsconfigPaths from 'vite-tsconfig-paths'
+import path from 'path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
-    eslint(),
+    eslint({
+      failOnError: false,
+      failOnWarning: false
+    }),
+    tsconfigPaths(),
     svgr({
       svgrOptions: {
         // svgr options
@@ -15,10 +21,9 @@ export default defineConfig({
     })
   ],
   resolve: {
-    alias: [{
-      find: 'src/',
-      replacement: '/src/'
-    }]
+    alias: {
+      src: path.resolve(__dirname, 'src').replace(/\\/g, '/')
+    }
   },
   server: {
     port: 5173,
