@@ -107,7 +107,7 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
   if (detailLoading) {
     return (
       <Card style={{ textAlign: 'center', padding: '60px 0' }}>
-        <Spin size="large" tip="Đang tải dữ liệu người dùng..."/>
+        <Spin size="large"><div style={{ padding: '20px 0', color: '#999' }}>Đang tải dữ liệu người dùng...</div></Spin>
       </Card>
     )
   }
@@ -148,7 +148,7 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
       </div>
 
       <Card
-        bordered={false}
+        variant="borderless"
         style={{
           boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
           borderRadius: 8

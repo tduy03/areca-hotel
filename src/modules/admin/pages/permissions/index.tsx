@@ -86,12 +86,14 @@ const Permissions = () => {
     <>
       <div className="page-heading permission-heading">
         <div>
-          <h1>Phân quyền người dùng</h1>
-          {/* <p>Quản lý role và quyền thao tác cho từng nhóm chức năng.</p> */}
+          <h1>Phân quyền vai trò & Chức năng</h1>
+          <p>Cấu hình ma trận quyền hạn cho từng chức danh nhân sự tại Areca Resort & Spa.</p>
         </div>
-        <Button type="primary" icon={<PlusOutlined/>} disabled={!can('ROLES_CREATE')} onClick={() => openRole()}>
-          Thêm vai trò (Role)
-        </Button>
+        <div className="page-heading-actions">
+          <Button type="primary" icon={<PlusOutlined/>} disabled={!can('ROLES_CREATE')} onClick={() => openRole()}>
+            Thêm vai trò mới
+          </Button>
+        </div>
       </div>
       <div className="permission-layout">
         <aside className="panel permission-groups">

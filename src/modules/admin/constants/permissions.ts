@@ -6,7 +6,13 @@ const SUPER_ADMIN_CODE = 'SUPER_ADMIN'
 export const SECTION_PERMISSIONS: Partial<Record<AdminSection, string>> = {
   users: 'USERS_VIEW',
   permissions: 'ROLES_VIEW',
-  logs: 'LOGS_VIEW'
+  logs: 'LOGS_VIEW',
+  // hotel-management is a group parent — no permission required (children have their own)
+  'room-types': 'ROOM_TYPES_VIEW',
+  rooms: 'ROOMS_VIEW',
+  'room-prices': 'ROOM_PRICES_VIEW',
+  'room-calendar': 'CALENDAR_VIEW',
+  bookings: 'CALENDAR_VIEW'
 }
 
 export const isSuperAdmin = (profile?: IUserModel | null): boolean =>

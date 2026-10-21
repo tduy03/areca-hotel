@@ -35,7 +35,7 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
   const history = useHistory()
   const [form] = Form.useForm()
   const { createUser, loading } = useUserCrud()
-  const { options: roleOptions, loading: roleLoading } = useRoleOptions()
+  const { options: roleOptions } = useRoleOptions()
 
   const handleGoBack = () => {
     if (onBack) {
@@ -98,7 +98,7 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
       </div>
 
       <Card
-        bordered={false}
+        variant="borderless"
         style={{
           boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
           borderRadius: 8

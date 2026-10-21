@@ -142,7 +142,7 @@ const UserDetailModal: FC<UserDetailModalProps> = ({
         </Descriptions.Item>
 
         <Descriptions.Item label="Tên đăng nhập">
-          <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#147b65' }}>
+          <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#123e6b' }}>
             {user.userName}
           </span>
         </Descriptions.Item>

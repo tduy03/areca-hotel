@@ -55,7 +55,7 @@ const UserTable = ({
       key: 'userName',
       sorter: true,
       render: (v) => (
-        <span style={{ fontWeight: 600, color: '#147b65' }}>{v}</span>
+        <span style={{ fontWeight: 600, color: '#1e4752' }}>{v}</span>
       )
     },
     {
