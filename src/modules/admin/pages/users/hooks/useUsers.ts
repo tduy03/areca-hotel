@@ -13,6 +13,7 @@ export const useUsers = () => {
   const [debouncedKeyword, setDebouncedKeyword] = useState('')
   const [status, setStatus] = useState<number | undefined>(undefined)
   const [roleCode, setRoleCode] = useState<string | undefined>(undefined)
+  const [departmentId, setDepartmentId] = useState<number | undefined>(undefined)
   const [sortBy, setSortBy] = useState<string | undefined>(undefined)
   const [isDescending, setIsDescending] = useState<boolean | undefined>(undefined)
 
@@ -42,6 +43,7 @@ export const useUsers = () => {
         keyword: debouncedKeyword ? debouncedKeyword.trim() : undefined,
         status: status !== undefined ? status : undefined,
         roleCode: roleCode ? roleCode.trim() : undefined,
+        departmentId: departmentId !== undefined ? departmentId : undefined,
         sortBy,
         isDescending
       })
@@ -69,7 +71,7 @@ export const useUsers = () => {
         setLoading(false)
       }
     }
-  }, [page, pageSize, debouncedKeyword, status, roleCode, sortBy, isDescending])
+  }, [page, pageSize, debouncedKeyword, status, roleCode, departmentId, sortBy, isDescending])
 
   useEffect(() => {
     fetchUsers()
@@ -96,6 +98,11 @@ export const useUsers = () => {
     setPage(1)
   }
 
+  const onDepartmentChange = (val?: number) => {
+    setDepartmentId(val)
+    setPage(1)
+  }
+
   const onTableChange = (pagination: any, filters: any, sorter: any) => {
     if (pagination.current && pagination.current !== page) {
       setPage(pagination.current)
@@ -117,6 +124,12 @@ export const useUsers = () => {
       setPage(1)
     }
 
+    if (filters.department !== undefined) {
+      const selectedDepartment = filters.department?.[0]
+      setDepartmentId(selectedDepartment !== undefined && selectedDepartment !== null ? Number(selectedDepartment) : undefined)
+      setPage(1)
+    }
+
     if (sorter && sorter.field) {
       setSortBy(sorter.field)
       setIsDescending(sorter.order === 'descend')
@@ -131,12 +144,13 @@ export const useUsers = () => {
     setDebouncedKeyword('')
     setStatus(undefined)
     setRoleCode(undefined)
+    setDepartmentId(undefined)
     setSortBy(undefined)
     setIsDescending(undefined)
     setPage(1)
   }
 
-  const hasActiveFilters = Boolean(keyword || debouncedKeyword || status !== undefined || roleCode || sortBy)
+  const hasActiveFilters = Boolean(keyword || debouncedKeyword || status !== undefined || roleCode || departmentId !== undefined || sortBy)
 
   return {
     users,
@@ -147,11 +161,13 @@ export const useUsers = () => {
     keyword,
     status,
     roleCode,
+    departmentId,
     hasActiveFilters,
     setKeyword,
     onSearch,
     onStatusChange,
     onRoleChange,
+    onDepartmentChange,
     onPageChange,
     onTableChange,
     onResetFilters,

@@ -13,6 +13,9 @@ export interface IUser {
   fullName: string
   phone: string
   status: number
+  departmentId?: number | null
+  departmentCode?: string | null
+  departmentName?: string | null
   createdAt: string
   updatedAt: string | null
   roles: IUserRole[]
@@ -25,6 +28,7 @@ export interface ICreateUserRequest {
   fullName: string
   phone: string
   status: number
+  departmentId?: number | null
   roleCode?: string
   roleCodes: string[]
 }
@@ -36,6 +40,8 @@ export interface IUserUpdateRequest {
   fullName?: string
   phone?: string
   status?: number
+  departmentId?: number | null
+  clearDepartment?: boolean
   roleCode?: string
   roleCodes?: string[]
 }
@@ -57,6 +63,7 @@ export interface IUserFilterParams {
   keyword?: string
   search?: string
   status?: number
+  departmentId?: number
   roleCode?: string
   sortBy?: string
   isDescending?: boolean

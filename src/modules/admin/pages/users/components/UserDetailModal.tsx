@@ -1,5 +1,6 @@
 import { FC } from 'react'
 import {
+  ApartmentOutlined,
   CalendarOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
@@ -142,7 +143,7 @@ const UserDetailModal: FC<UserDetailModalProps> = ({
         </Descriptions.Item>
 
         <Descriptions.Item label="Tên đăng nhập">
-          <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#147b65' }}>
+          <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#123e6b' }}>
             {user.userName}
           </span>
         </Descriptions.Item>
@@ -194,6 +195,19 @@ const UserDetailModal: FC<UserDetailModalProps> = ({
               )
             : (
                 '—'
+              )}
+        </Descriptions.Item>
+
+        <Descriptions.Item label="Phòng ban">
+          {user.departmentName
+            ? (
+              <Space>
+                <ApartmentOutlined style={{ color: '#8c8c8c' }}/>
+                <Tag color="geekblue">{user.departmentName}</Tag>
+              </Space>
+              )
+            : (
+              <span style={{ color: '#bfbfbf' }}>Chưa phân ban</span>
               )}
         </Descriptions.Item>
 

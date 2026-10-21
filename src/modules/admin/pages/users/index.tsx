@@ -14,6 +14,7 @@ import { IUser } from './types/user.types'
 import { getProfile } from 'src/store/selectors'
 import { useSelector } from 'react-redux'
 import { useRoleOptions } from './hooks/useRoleOptions'
+import { useDepartmentOptions } from './hooks/useDepartmentOptions'
 import { audit } from '../../utils/audit'
 
 type UserPageView = 'list' | 'create' | 'edit'
@@ -37,10 +38,12 @@ const Users = () => {
     keyword,
     status,
     roleCode,
+    departmentId,
     hasActiveFilters,
     onSearch,
     onStatusChange,
     onRoleChange,
+    onDepartmentChange,
     onTableChange,
     onResetFilters,
     refetch
@@ -48,6 +51,7 @@ const Users = () => {
 
   const { deleteUser, toggleUserStatus, loading: actionLoading } = useUserCrud()
   const { options: roleOptions, loading: roleLoading } = useRoleOptions()
+  const { options: departmentOptions, loading: departmentLoading } = useDepartmentOptions()
 
   const handleOpenCreate = () => {
     setView('create')
@@ -137,7 +141,12 @@ const Users = () => {
       <div className="page-heading">
         <div>
           <h1>Quản lý người dùng</h1>
-          {/* <p>Quản lý danh sách tài khoản, phân quyền và trạng thái hoạt động.</p> */}
+          <p>Hệ thống quản lý tài khoản nhân sự, phân quyền vai trò và trạng thái hoạt động tại Areca Resort & Spa.</p>
+        </div>
+        <div className="page-heading-stats">
+          <span className="resort-badge-pill">
+            Tổng tài khoản: <strong>{total}</strong>
+          </span>
         </div>
       </div>
 
@@ -159,6 +168,18 @@ const Users = () => {
           style={{ minWidth: 160 }}
           loading={roleLoading}
           options={roleOptions}
+        />
+
+        <Select
+          placeholder="Tất cả phòng ban"
+          allowClear
+          value={departmentId}
+          onChange={onDepartmentChange}
+          style={{ minWidth: 190 }}
+          loading={departmentLoading}
+          options={departmentOptions}
+          showSearch
+          optionFilterProp="label"
         />
 
         <Select

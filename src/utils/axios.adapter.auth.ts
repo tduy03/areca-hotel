@@ -1,8 +1,6 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios'
 import { AuthenticationUtil } from 'src/utils/authentication.util'
 import { AuthApi } from 'src/apis'
-import { notify } from 'src/utils/notify.util'
-import { ENotify } from 'src/constants/enum'
 
 /**
  * @typedef {import('axios').AxiosRequestConfig} AxiosRequestConfig

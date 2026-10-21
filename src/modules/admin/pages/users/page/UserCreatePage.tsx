@@ -23,6 +23,7 @@ import {
   USER_STATUS_OPTIONS
 } from '../constants/user.constants'
 import { useRoleOptions } from '../hooks/useRoleOptions'
+import { useDepartmentOptions } from '../hooks/useDepartmentOptions'
 import { useUserCrud } from '../hooks/useUserCrud'
 import { ICreateUserRequest } from '../types/user.types'
 import { audit } from '../../../utils/audit'
@@ -35,7 +36,8 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
   const history = useHistory()
   const [form] = Form.useForm()
   const { createUser, loading } = useUserCrud()
-  const { options: roleOptions, loading: roleLoading } = useRoleOptions()
+  const { options: roleOptions } = useRoleOptions()
+  const { options: departmentOptions, loading: departmentLoading } = useDepartmentOptions(true)
 
   const handleGoBack = () => {
     if (onBack) {
@@ -56,7 +58,8 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
         phone: values.phone.trim(),
         status: values.status,
         roleCodes: roleCode ? [roleCode] : [],
-        roleCode
+        roleCode,
+        departmentId: values.departmentId ?? null
       }
 
       const response = await createUser(payload)
@@ -98,7 +101,7 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
       </div>
 
       <Card
-        bordered={false}
+        variant="borderless"
         style={{
           boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
           borderRadius: 8
@@ -203,6 +206,23 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
                   options={roleOptions}
                   optionType="button"
                   buttonStyle="solid"
+                />
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} md={12}>
+              <Form.Item
+                label="Phòng ban"
+                name="departmentId"
+                extra="Chọn phòng ban trực thuộc (tùy chọn)"
+              >
+                <Select
+                  allowClear
+                  placeholder="Chọn phòng ban"
+                  loading={departmentLoading}
+                  options={departmentOptions}
+                  showSearch
+                  optionFilterProp="label"
                 />
               </Form.Item>
             </Col>
