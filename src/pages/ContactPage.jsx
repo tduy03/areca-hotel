@@ -18,7 +18,7 @@ import {
   FaWhatsapp,
   FaHeadset,
   FaConciergeBell,
-  FaCar,
+  FaCar
 } from 'react-icons/fa'
 
 // ─────────────────────────────────────────────
@@ -26,83 +26,83 @@ import {
 // ─────────────────────────────────────────────
 const CONTACT_INFO = [
   {
-    icon: <FaMapMarkerAlt />,
+    icon: <FaMapMarkerAlt/>,
     label: 'Địa chỉ',
     lines: ['168 Nguyễn Tất Thành, An Hải Bắc', 'Sơn Trà, Đà Nẵng, Việt Nam'],
     color: '#e8a700',
-    action: { label: 'Xem bản đồ', href: 'https://maps.google.com' },
+    action: { label: 'Xem bản đồ', href: 'https://maps.google.com' }
   },
   {
-    icon: <FaPhone />,
+    icon: <FaPhone/>,
     label: 'Điện thoại',
     lines: ['+84 28 3822 0000', '+84 905 123 456'],
     color: '#1e4752',
-    action: { label: 'Gọi ngay', href: 'tel:+84283822000' },
+    action: { label: 'Gọi ngay', href: 'tel:+84283822000' }
   },
   {
-    icon: <FaEnvelope />,
+    icon: <FaEnvelope/>,
     label: 'Email',
     lines: ['info@arecaresort.vn', 'booking@arecaresort.vn'],
     color: '#e8a700',
-    action: { label: 'Gửi email', href: 'mailto:info@arecaresort.vn' },
+    action: { label: 'Gửi email', href: 'mailto:info@arecaresort.vn' }
   },
   {
-    icon: <FaClock />,
+    icon: <FaClock/>,
     label: 'Giờ làm việc',
     lines: ['Lễ tân: 24/7', 'CSKH: 08:00 – 22:00'],
     color: '#1e4752',
-    action: null,
-  },
+    action: null
+  }
 ]
 
 const FAQS = [
   {
     q: 'Chính sách hủy đặt phòng như thế nào?',
-    a: 'Quý khách có thể hủy miễn phí trước 48 giờ so với ngày nhận phòng. Hủy trong vòng 48 giờ sẽ bị tính phí 1 đêm đầu tiên.',
+    a: 'Quý khách có thể hủy miễn phí trước 48 giờ so với ngày nhận phòng. Hủy trong vòng 48 giờ sẽ bị tính phí 1 đêm đầu tiên.'
   },
   {
     q: 'Resort có hỗ trợ đưa đón sân bay không?',
-    a: 'Chúng tôi cung cấp dịch vụ đưa đón sân bay Đà Nẵng 24/7. Vui lòng đặt trước ít nhất 24 giờ để chúng tôi sắp xếp phương tiện phù hợp.',
+    a: 'Chúng tôi cung cấp dịch vụ đưa đón sân bay Đà Nẵng 24/7. Vui lòng đặt trước ít nhất 24 giờ để chúng tôi sắp xếp phương tiện phù hợp.'
   },
   {
     q: 'Thời gian nhận và trả phòng là mấy giờ?',
-    a: 'Giờ nhận phòng (Check-in): 14:00. Giờ trả phòng (Check-out): 12:00 trưa. Chúng tôi hỗ trợ lưu hành lý miễn phí nếu quý khách cần.',
+    a: 'Giờ nhận phòng (Check-in): 14:00. Giờ trả phòng (Check-out): 12:00 trưa. Chúng tôi hỗ trợ lưu hành lý miễn phí nếu quý khách cần.'
   },
   {
     q: 'Resort có nhận tổ chức sự kiện không?',
-    a: 'Areca Resort có đội ngũ chuyên tổ chức sự kiện, tiệc cưới, hội nghị với sức chứa từ 50 đến 500 khách. Vui lòng liên hệ để được tư vấn chi tiết.',
+    a: 'Areca Resort có đội ngũ chuyên tổ chức sự kiện, tiệc cưới, hội nghị với sức chứa từ 50 đến 500 khách. Vui lòng liên hệ để được tư vấn chi tiết.'
   },
   {
     q: 'Có thể đặt phòng cho nhóm đông người không?',
-    a: 'Chúng tôi có gói đặt phòng nhóm với ưu đãi đặc biệt cho từ 10 phòng trở lên. Liên hệ bộ phận kinh doanh để nhận báo giá tốt nhất.',
-  },
+    a: 'Chúng tôi có gói đặt phòng nhóm với ưu đãi đặc biệt cho từ 10 phòng trở lên. Liên hệ bộ phận kinh doanh để nhận báo giá tốt nhất.'
+  }
 ]
 
 const QUICK_CONTACTS = [
   {
-    icon: <FaHeadset />,
+    icon: <FaHeadset/>,
     label: 'Hỗ trợ 24/7',
     desc: 'Tổng đài luôn sẵn sàng',
-    color: '#1e4752',
+    color: '#1e4752'
   },
   {
-    icon: <FaConciergeBell />,
+    icon: <FaConciergeBell/>,
     label: 'Đặt phòng',
     desc: 'Tư vấn & đặt phòng nhanh',
-    color: '#e8a700',
+    color: '#e8a700'
   },
   {
-    icon: <FaCar />,
+    icon: <FaCar/>,
     label: 'Đưa đón sân bay',
     desc: 'Miễn phí cho hạng Suite+',
-    color: '#1e4752',
+    color: '#1e4752'
   },
   {
-    icon: <FaWhatsapp />,
+    icon: <FaWhatsapp/>,
     label: 'WhatsApp',
     desc: '+84 905 123 456',
-    color: '#25d366',
-  },
+    color: '#25d366'
+  }
 ]
 
 const DEPARTMENTS = [
@@ -113,7 +113,7 @@ const DEPARTMENTS = [
   'Dịch vụ đưa đón',
   'Khiếu nại & Góp ý',
   'Hợp tác kinh doanh',
-  'Khác',
+  'Khác'
 ]
 
 // ─────────────────────────────────────────────
@@ -129,7 +129,7 @@ function FaqItem({ faq, index }) {
         id={`faq-${index}`}
       >
         <span>{faq.q}</span>
-        <FaChevronDown className="cp-faq-icon" />
+        <FaChevronDown className="cp-faq-icon"/>
       </button>
       <div className="cp-faq-a">
         <p>{faq.a}</p>
@@ -155,26 +155,26 @@ export default function ContactPage() {
         label: 'Xem bản đồ',
         href:
           settings.mapUrl ||
-          `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address || CONTACT_INFO[0].lines.join(', '))}`,
-      },
+          `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.address || CONTACT_INFO[0].lines.join(', '))}`
+      }
     },
     {
       ...CONTACT_INFO[1],
       lines: settings.phones.length ? settings.phones : CONTACT_INFO[1].lines,
       action: {
         label: 'Gọi ngay',
-        href: `tel:${settings.primaryPhone || '+84283822000'}`,
-      },
+        href: `tel:${settings.primaryPhone || '+84283822000'}`
+      }
     },
     {
       ...CONTACT_INFO[2],
       lines: settings.emails.length ? settings.emails : CONTACT_INFO[2].lines,
       action: {
         label: 'Gửi email',
-        href: `mailto:${settings.primaryEmail || 'info@arecaresort.vn'}`,
-      },
+        href: `mailto:${settings.primaryEmail || 'info@arecaresort.vn'}`
+      }
     },
-    { ...CONTACT_INFO[3], lines: [settings.workingHours || 'Lễ tân: 24/7'] },
+    { ...CONTACT_INFO[3], lines: [settings.workingHours || 'Lễ tân: 24/7'] }
   ]
   const [form, setForm] = useState({
     name: '',
@@ -183,7 +183,7 @@ export default function ContactPage() {
     department: '',
     subject: '',
     message: '',
-    agree: false,
+    agree: false
   })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'success' | 'error'
@@ -192,8 +192,7 @@ export default function ContactPage() {
     const e = {}
     if (!form.name.trim()) e.name = 'Vui lòng nhập họ tên'
     if (!form.email.trim()) e.email = 'Vui lòng nhập email'
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      e.email = 'Email không hợp lệ'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) { e.email = 'Email không hợp lệ' }
     if (!form.subject.trim()) e.subject = 'Vui lòng nhập chủ đề'
     if (!form.message.trim()) e.message = 'Vui lòng nhập nội dung'
     if (!form.agree) e.agree = 'Vui lòng đồng ý với điều khoản'
@@ -220,7 +219,7 @@ export default function ContactPage() {
         email: form.email,
         phone: form.phone || 'Chưa cung cấp',
         subject: form.subject || form.department,
-        message: form.message,
+        message: form.message
       })
       setStatus('success')
     } catch {
@@ -236,7 +235,7 @@ export default function ContactPage() {
       department: '',
       subject: '',
       message: '',
-      agree: false,
+      agree: false
     })
     setErrors({})
     setStatus('idle')
@@ -246,7 +245,7 @@ export default function ContactPage() {
     <div className="contact-page">
       {/* ── Hero ── */}
       <section className="cp-hero">
-        <div className="cp-hero-overlay" />
+        <div className="cp-hero-overlay"/>
         <div className="cp-hero-content">
           <span className="section-subtitle">{contactSettings.hero?.eyebrow || 'Liên hệ với chúng tôi'}</span>
           <h1 className="cp-hero-title">{contactSettings.hero?.title || 'Chúng Tôi Luôn Sẵn Sàng Phục Vụ'}</h1>
@@ -329,7 +328,7 @@ export default function ContactPage() {
               {status === 'success' ? (
                 <div className="cp-success-msg">
                   <div className="cp-success-icon">
-                    <FaCheckCircle />
+                    <FaCheckCircle/>
                   </div>
                   <h3>Gửi thành công!</h3>
                   <p>
@@ -466,7 +465,7 @@ export default function ContactPage() {
                         checked={form.agree}
                         onChange={handleChange}
                       />
-                      <span className="cp-checkbox-custom" />
+                      <span className="cp-checkbox-custom"/>
                       <span>
                         Tôi đồng ý với{' '}
                         <a href="#" onClick={(e) => e.preventDefault()}>
@@ -490,15 +489,17 @@ export default function ContactPage() {
                     disabled={status === 'sending'}
                     id="contact-submit"
                   >
-                    {status === 'sending' ? (
-                      <>
-                        <FaSpinner className="spin" /> Đang gửi...
-                      </>
-                    ) : (
-                      <>
-                        <FaPaperPlane /> Gửi tin nhắn
-                      </>
-                    )}
+                    {status === 'sending'
+                      ? (
+                        <>
+                          <FaSpinner className="spin"/> Đang gửi...
+                        </>
+                        )
+                      : (
+                        <>
+                          <FaPaperPlane/> Gửi tin nhắn
+                        </>
+                        )}
                   </button>
                 </form>
               )}
@@ -509,7 +510,7 @@ export default function ContactPage() {
               {/* Map embed */}
               <div className="cp-map-wrap">
                 <div className="cp-map-label">
-                  <FaMapMarkerAlt /> Areca Resort – Đà Nẵng
+                  <FaMapMarkerAlt/> Areca Resort – Đà Nẵng
                 </div>
                 <iframe
                   title="Areca Resort Map"
@@ -528,28 +529,28 @@ export default function ContactPage() {
                   Theo dõi {settings.brandName || 'khách sạn'} trên mạng xã hội để cập nhật ưu đãi mới nhất
                 </p>
                 <div className="cp-socials">
-                  {(settings.socialLinks?.length ? settings.socialLinks : [{ type: 'facebook', url: 'https://facebook.com' }, { type: 'instagram', url: 'https://instagram.com' }, { type: 'youtube', url: 'https://youtube.com' }, { type: 'x', url: 'https://x.com' }]).map(link => <a key={link.type} href={link.url} target="_blank" rel="noopener noreferrer" className={`cp-social-btn cp-social-btn--${link.type === 'facebook' ? 'fb' : link.type === 'instagram' ? 'ig' : link.type === 'youtube' ? 'yt' : 'tw'}`} aria-label={link.type}>{link.type === 'facebook' ? <FaFacebookF /> : link.type === 'instagram' ? <FaInstagram /> : link.type === 'youtube' ? <FaYoutube /> : link.type === 'zalo' ? <strong>Zalo</strong> : link.type === 'x' ? <strong>𝕏</strong> : <FaTwitter />} <span>{link.type === 'x' ? 'X' : link.type === 'zalo' ? 'Zalo' : link.type}</span></a>)}
+                  {(settings.socialLinks?.length ? settings.socialLinks : [{ type: 'facebook', url: 'https://facebook.com' }, { type: 'instagram', url: 'https://instagram.com' }, { type: 'youtube', url: 'https://youtube.com' }, { type: 'x', url: 'https://x.com' }]).map(link => <a key={link.type} href={link.url} target="_blank" rel="noopener noreferrer" className={`cp-social-btn cp-social-btn--${link.type === 'facebook' ? 'fb' : link.type === 'instagram' ? 'ig' : link.type === 'youtube' ? 'yt' : 'tw'}`} aria-label={link.type}>{link.type === 'facebook' ? <FaFacebookF/> : link.type === 'instagram' ? <FaInstagram/> : link.type === 'youtube' ? <FaYoutube/> : link.type === 'zalo' ? <strong>Zalo</strong> : link.type === 'x' ? <strong>𝕏</strong> : <FaTwitter/>} <span>{link.type === 'x' ? 'X' : link.type === 'zalo' ? 'Zalo' : link.type}</span></a>)}
                 </div>
               </div>
 
               {/* Working hours */}
               <div className="cp-hours-card">
                 <h3>
-                  <FaClock /> Giờ làm việc chi tiết
+                  <FaClock/> Giờ làm việc chi tiết
                 </h3>
                 <ul className="cp-hours-list">
                   {(contactSettings.workingHoursDetails?.length
                     ? contactSettings.workingHoursDetails
                     : (Array.isArray(settings.workingHoursDetails) && settings.workingHoursDetails.length
-                    ? settings.workingHoursDetails
-                    : [
-                        { dept: 'Lễ tân & Tiếp tân', hours: '24/7' },
-                        { dept: 'Đặt phòng (online)', hours: '24/7' },
-                        { dept: 'CSKH qua điện thoại', hours: '08:00 – 22:00' },
-                        { dept: 'Nhà hàng', hours: '06:00 – 23:00' },
-                        { dept: 'Spa & Wellness', hours: '08:00 – 21:00' },
-                        { dept: 'Phòng Gym', hours: '06:00 – 22:00' },
-                      ])
+                        ? settings.workingHoursDetails
+                        : [
+                            { dept: 'Lễ tân & Tiếp tân', hours: '24/7' },
+                            { dept: 'Đặt phòng (online)', hours: '24/7' },
+                            { dept: 'CSKH qua điện thoại', hours: '08:00 – 22:00' },
+                            { dept: 'Nhà hàng', hours: '06:00 – 23:00' },
+                            { dept: 'Spa & Wellness', hours: '08:00 – 21:00' },
+                            { dept: 'Phòng Gym', hours: '06:00 – 22:00' }
+                          ])
                   ).map((h) => (
                     <li key={h.department || h.dept}>
                       <span className="cp-hours-dept">
@@ -576,7 +577,7 @@ export default function ContactPage() {
             </div>
             <div className="cp-faq-list">
               {(contactSettings.faqs?.length ? contactSettings.faqs.map(item => ({ q: item.question, a: item.answer })) : FAQS).map((faq, i) => (
-                <FaqItem key={i} faq={faq} index={i} />
+                <FaqItem key={i} faq={faq} index={i}/>
               ))}
             </div>
           </div>
@@ -596,13 +597,13 @@ export default function ContactPage() {
                 href="tel:+84283822000"
                 className="cp-cta-btn cp-cta-btn--primary"
               >
-                <FaPhone /> Gọi đặt phòng
+                <FaPhone/> Gọi đặt phòng
               </a>
               <a
                 href="#contact-form"
                 className="cp-cta-btn cp-cta-btn--outline"
               >
-                <FaEnvelope /> Gửi yêu cầu
+                <FaEnvelope/> Gửi yêu cầu
               </a>
             </div>
           </div>

@@ -34,18 +34,18 @@ const sectionPaths: Record<AdminPathSection, string> = {
   'room-types': '/admin/room-types',
   rooms: '/admin/rooms',
   'room-prices': '/admin/room-prices',
-  'room-calendar': '/admin/room-calendar'
-  , 'system-settings': '/admin'
-  , 'website-settings': '/admin/settings/general'
-  , 'contact-settings': '/admin/settings/contact'
-  , 'home-settings': '/admin/settings/home'
-  , 'about-settings': '/admin/settings/about'
-  , 'service-settings': '/admin/settings/services'
-  , 'news-settings': '/admin/settings/news'
-  , 'faq-settings': '/admin/settings/faq'
-  , 'gallery-settings': '/admin/settings/media'
-  , 'room-calendar': '/admin/room-calendar'
-    , bookings: '/admin/bookings'
+  'room-calendar': '/admin/room-calendar',
+  'system-settings': '/admin',
+  'website-settings': '/admin/settings/general',
+  'contact-settings': '/admin/settings/contact',
+  'home-settings': '/admin/settings/home',
+  'about-settings': '/admin/settings/about',
+  'service-settings': '/admin/settings/services',
+  'news-settings': '/admin/settings/news',
+  'faq-settings': '/admin/settings/faq',
+  'gallery-settings': '/admin/settings/media',
+  'room-calendar': '/admin/room-calendar',
+  bookings: '/admin/bookings'
 }
 
 const pathSections: Record<string, AdminSection> = Object.entries(sectionPaths)

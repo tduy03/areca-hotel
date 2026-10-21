@@ -25,7 +25,15 @@ export interface AdminMenuItem {
 
 export const ADMIN_MENU: AdminMenuItem[] = [
   {
-    key: 'system-settings', label: 'Cấu hình hệ thống', icon: <SettingOutlined/>, children: [
+    key: 'overview',
+    label: 'Tổng quan',
+    icon: <AppstoreOutlined/>
+  },
+  {
+    key: 'system-settings',
+    label: 'Cấu hình hiển thị',
+    icon: <SettingOutlined/>,
+    children: [
       { key: 'website-settings', label: 'Thông tin chung', icon: <GlobalOutlined/> },
       { key: 'home-settings', label: 'Trang chủ', icon: <SlidersOutlined/> },
       { key: 'contact-settings', label: 'Quản lý liên hệ', icon: <ContactsOutlined/> },
@@ -35,11 +43,6 @@ export const ADMIN_MENU: AdminMenuItem[] = [
       { key: 'faq-settings', label: 'Chính sách & FAQ', icon: <QuestionCircleOutlined/> },
       { key: 'gallery-settings', label: 'Thư viện file', icon: <PictureOutlined/> }
     ]
-  },
-  {
-    key: 'overview',
-    label: 'Tổng quan',
-    icon: <AppstoreOutlined/>
   },
   {
     key: 'hotel-management',

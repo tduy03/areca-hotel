@@ -22,6 +22,6 @@ export default function useWebsiteSettings() {
     primaryPhone:
       settings.primaryPhone || phones[Number(settings.primaryPhoneIndex ?? 0)] || '',
     primaryEmail:
-      settings.primaryEmail || emails[Number(settings.primaryEmailIndex ?? 0)] || '',
+      settings.primaryEmail || emails[Number(settings.primaryEmailIndex ?? 0)] || ''
   }
 }

@@ -16,14 +16,14 @@ import {
   Table,
   Tabs,
   Tooltip,
-  Upload,
+  Upload
 } from 'antd'
 import {
   CheckOutlined,
   MailOutlined,
   MessageOutlined,
   PhoneOutlined,
-  UploadOutlined,
+  UploadOutlined
 } from '@ant-design/icons'
 
 const { TextArea } = Input
@@ -35,7 +35,7 @@ const titles: Record<string, string> = {
   'service-settings': 'Quản lý dịch vụ',
   'news-settings': 'Quản lý tin tức',
   'faq-settings': 'Chính sách & FAQ',
-  'gallery-settings': 'Thư viện file',
+  'gallery-settings': 'Thư viện file'
 }
 
 const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
@@ -58,7 +58,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
         contact.email,
         contact.phone,
         contact.subject,
-        contact.message,
+        contact.message
       ]
         .filter(Boolean)
         .join(' ')
@@ -80,7 +80,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
     } catch {
       notification.error({
         message: 'Không thể cập nhật trạng thái',
-        placement: 'topRight',
+        placement: 'topRight'
       })
     }
   }
@@ -98,9 +98,9 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
           setContacts([])
           notification.error({
             message: 'Không thể tải danh sách liên hệ',
-            placement: 'topRight',
+            placement: 'topRight'
           })
-          })
+        })
       axios.get('/api/admin/site-contents/contact').then((response) => {
         form.setFieldsValue(JSON.parse(response.data.data.data || '{}'))
       }).catch(() => {})
@@ -120,7 +120,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
       .catch(() =>
         notification.error({
           message: 'Không thể tải cấu hình',
-          placement: 'topRight',
+          placement: 'topRight'
         })
       )
   }, [active, form])
@@ -141,18 +141,18 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
       } else {
         await axios.put(`/api/admin/site-contents/${active}`, {
           key: active,
-          data: JSON.stringify(values),
+          data: JSON.stringify(values)
         })
       }
       notification.success({
         message: 'Đã lưu cấu hình',
-        placement: 'topRight',
+        placement: 'topRight'
       })
     } catch {
       notification.error({
         message: 'Không thể lưu cấu hình',
         description: 'Vui lòng kiểm tra kết nối API và thử lại.',
-        placement: 'topRight',
+        placement: 'topRight'
       })
     } finally {
       setSaving(false)
@@ -164,21 +164,21 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
     data.append('file', file)
     axios
       .post('/api/admin/upload/image?folder=site', data, {
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: { 'Content-Type': 'multipart/form-data' }
       })
       .then((response) => {
         form.setFieldValue('logoUrl', response.data.data)
         setLogoPreview(response.data.data)
         notification.success({
           message: 'Đã tải logo lên',
-          placement: 'topRight',
+          placement: 'topRight'
         })
         onSuccess?.(response.data)
       })
       .catch((error) => {
         notification.error({
           message: 'Không thể tải tệp lên',
-          placement: 'topRight',
+          placement: 'topRight'
         })
         onError?.(error)
       })
@@ -190,10 +190,10 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
         name="brandName"
         rules={[{ required: true, message: 'Nhập tên khách sạn' }]}
       >
-        <Input />
+        <Input/>
       </Form.Item>
       <Form.Item label="Slogan" name="slogan">
-        <Input />
+        <Input/>
       </Form.Item>
       <Form.Item label="Logo">
         <Space>
@@ -202,7 +202,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
             showUploadList={false}
             customRequest={uploadLogo}
           >
-            <Button icon={<UploadOutlined />}>Tải tệp lên</Button>
+            <Button icon={<UploadOutlined/>}>Tải tệp lên</Button>
           </Upload>
           <Form.Item noStyle shouldUpdate>
             {() =>
@@ -213,14 +213,13 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
                   onClick={() => setPreviewLogoOpen(true)}
                   style={{ height: 52, maxWidth: 180, objectFit: 'contain', cursor: 'zoom-in', border: '1px solid #eee', borderRadius: 6 }}
                 />
-              )
-            }
+              )}
           </Form.Item>
           <Button danger onClick={() => { form.setFieldValue('logoUrl', ''); setLogoPreview('') }}>Xóa logo</Button>
         </Space>
       </Form.Item>
       <Form.Item name="logoUrl" hidden>
-        <Input />
+        <Input/>
       </Form.Item>
       <Form.List name="phones">
         {(fields, { add, remove }) => (
@@ -238,32 +237,32 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
             <Form.Item shouldUpdate noStyle>
               {() => (
                 <Form.Item name="primaryPhoneIndex" noStyle>
-                <Radio.Group onChange={(event) => { const index = Number(event.target.value); form.setFieldsValue({ primaryPhoneIndex: index, primaryPhone: form.getFieldValue('phones')?.[index]?.value || '' }) }}>
-                  {fields.map((field) => (
-                    <Space
-                      key={field.key}
-                      style={{ display: 'flex', marginBottom: 8 }}
-                    >
-                      <Radio value={field.name}>Số chính</Radio>
-                      <Form.Item
-                        {...field}
-                        name={[field.name, 'value']}
-                        noStyle
-                        rules={[
-                          { required: true, message: 'Nhập số điện thoại' },
-                        ]}
+                  <Radio.Group onChange={(event) => { const index = Number(event.target.value); form.setFieldsValue({ primaryPhoneIndex: index, primaryPhone: form.getFieldValue('phones')?.[index]?.value || '' }) }}>
+                    {fields.map((field) => (
+                      <Space
+                        key={field.key}
+                        style={{ display: 'flex', marginBottom: 8 }}
                       >
-                        <Input
-                          style={{ width: 280 }}
-                          placeholder="Ví dụ: 0229 123 456"
-                        />
-                      </Form.Item>
-                      <Button danger onClick={() => remove(field.name)}>
-                        Xóa
-                      </Button>
-                    </Space>
-                  ))}
-                </Radio.Group>
+                        <Radio value={field.name}>Số chính</Radio>
+                        <Form.Item
+                          {...field}
+                          name={[field.name, 'value']}
+                          noStyle
+                          rules={[
+                            { required: true, message: 'Nhập số điện thoại' }
+                          ]}
+                        >
+                          <Input
+                            style={{ width: 280 }}
+                            placeholder="Ví dụ: 0229 123 456"
+                          />
+                        </Form.Item>
+                        <Button danger onClick={() => remove(field.name)}>
+                          Xóa
+                        </Button>
+                      </Space>
+                    ))}
+                  </Radio.Group>
                 </Form.Item>
               )}
             </Form.Item>
@@ -286,36 +285,36 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
             <Form.Item shouldUpdate noStyle>
               {() => (
                 <Form.Item name="primaryEmailIndex" noStyle>
-                <Radio.Group onChange={(event) => { const index = Number(event.target.value); form.setFieldsValue({ primaryEmailIndex: index, primaryEmail: form.getFieldValue('emails')?.[index]?.value || '' }) }}>
-                  {fields.map((field) => (
-                    <Space
-                      key={field.key}
-                      style={{ display: 'flex', marginBottom: 8 }}
-                    >
-                      <Radio value={field.name}>Email chính</Radio>
-                      <Form.Item
-                        {...field}
-                        name={[field.name, 'value']}
-                        noStyle
-                        rules={[
-                          {
-                            type: 'email',
-                            message: 'Email chưa đúng định dạng',
-                          },
-                          { required: true, message: 'Nhập email' },
-                        ]}
+                  <Radio.Group onChange={(event) => { const index = Number(event.target.value); form.setFieldsValue({ primaryEmailIndex: index, primaryEmail: form.getFieldValue('emails')?.[index]?.value || '' }) }}>
+                    {fields.map((field) => (
+                      <Space
+                        key={field.key}
+                        style={{ display: 'flex', marginBottom: 8 }}
                       >
-                        <Input
-                          style={{ width: 280 }}
-                          placeholder="email@domain.com"
-                        />
-                      </Form.Item>
-                      <Button danger onClick={() => remove(field.name)}>
-                        Xóa
-                      </Button>
-                    </Space>
-                  ))}
-                </Radio.Group>
+                        <Radio value={field.name}>Email chính</Radio>
+                        <Form.Item
+                          {...field}
+                          name={[field.name, 'value']}
+                          noStyle
+                          rules={[
+                            {
+                              type: 'email',
+                              message: 'Email chưa đúng định dạng'
+                            },
+                            { required: true, message: 'Nhập email' }
+                          ]}
+                        >
+                          <Input
+                            style={{ width: 280 }}
+                            placeholder="email@domain.com"
+                          />
+                        </Form.Item>
+                        <Button danger onClick={() => remove(field.name)}>
+                          Xóa
+                        </Button>
+                      </Space>
+                    ))}
+                  </Radio.Group>
                 </Form.Item>
               )}
             </Form.Item>
@@ -337,7 +336,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
         name="mapUrl"
         rules={[{ type: 'url', message: 'URL bản đồ chưa đúng định dạng' }]}
       >
-        <Input placeholder="Dán link Google Maps hoặc link nhúng Google Maps" />
+        <Input placeholder="Dán link Google Maps hoặc link nhúng Google Maps"/>
       </Form.Item>
       <Form.List name="workingHoursDetails">
         {(fields, { add, remove }) => (
@@ -354,14 +353,14 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
                   name={[field.name, 'department']}
                   rules={[{ required: true, message: 'Nhập bộ phận' }]}
                 >
-                  <Input placeholder="Lễ tân" />
+                  <Input placeholder="Lễ tân"/>
                 </Form.Item>
                 <Form.Item
                   {...field}
                   name={[field.name, 'hours']}
                   rules={[{ required: true, message: 'Nhập giờ làm việc' }]}
                 >
-                  <Input placeholder="24/7 hoặc 08:00 - 22:00" />
+                  <Input placeholder="24/7 hoặc 08:00 - 22:00"/>
                 </Form.Item>
                 <Button danger onClick={() => remove(field.name)}>
                   Xóa
@@ -398,7 +397,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
                       'youtube',
                       'tiktok',
                       'zalo',
-                      'x',
+                      'x'
                     ].map((x) => ({ value: x, label: x }))}
                   />
                 </Form.Item>
@@ -406,10 +405,10 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
                   {...field}
                   name={[field.name, 'url']}
                   rules={[
-                    { type: 'url', message: 'Liên kết chưa đúng định dạng' },
+                    { type: 'url', message: 'Liên kết chưa đúng định dạng' }
                   ]}
                 >
-                  <Input placeholder="https://..." />
+                  <Input placeholder="https://..."/>
                 </Form.Item>
                 <Button danger onClick={() => remove(field.name)}>
                   Xóa
@@ -455,10 +454,10 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
     home: (
       <>
         <Form.Item label="Tiêu đề hero" name="title">
-          <Input />
+          <Input/>
         </Form.Item>
         <Form.Item label="Mô tả hero" name="description">
-          <TextArea rows={3} />
+          <TextArea rows={3}/>
         </Form.Item>
       </>
     ),
@@ -470,97 +469,101 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
           style={{ marginBottom: 20 }}
           items={[
             { key: 'inbox', label: 'Danh sách liên hệ' },
-            { key: 'settings', label: 'Cấu hình hiển thị' },
+            { key: 'settings', label: 'Cấu hình hiển thị' }
           ]}
         />
-        {contactTab === 'inbox' && <>
-        <Space wrap style={{ marginBottom: 16 }}>
-          <Input
-            allowClear
-            value={contactQuery}
-            onChange={(event) => setContactQuery(event.target.value)}
-            placeholder="Tìm họ tên, email, điện thoại, chủ đề..."
-            style={{ width: 320 }}
-          />
-          <Select
-            allowClear
-            value={contactStatus || undefined}
-            onChange={(value) => setContactStatus(value || '')}
-            placeholder="Tất cả trạng thái"
-            style={{ width: 180 }}
-            options={[
-              { value: 'NEW', label: 'Mới gửi' },
-              { value: 'VIEWED', label: 'Đã xem' },
-              { value: 'REPLIED', label: 'Đã trả lời' },
-            ]}
-          />
-        </Space>
-        <Table
-          rowKey="id"
-          pagination={{
-            pageSize: 10,
-            showTotal: (total) => `${total} liên hệ`,
-          }}
-          onRow={(record) => ({
-            onClick: () => openContact(record),
-            style: { cursor: 'pointer' },
-          })}
-          columns={[
-            {
-              title: 'Thời gian',
-              dataIndex: 'createdAt',
-              width: 180,
-              render: (v) => (v ? new Date(v).toLocaleString('vi-VN') : ''),
-            },
-            { title: 'Họ tên', dataIndex: 'name', ellipsis: true },
-            { title: 'Email', dataIndex: 'email', ellipsis: true },
-            { title: 'Điện thoại', dataIndex: 'phone', ellipsis: true },
-            { title: 'Chủ đề', dataIndex: 'subject', ellipsis: true },
-            { title: 'Nội dung', dataIndex: 'message', ellipsis: true },
-            {
-              title: 'Trạng thái',
-              dataIndex: 'status',
-              width: 120,
-              render: (value) =>
-                ({ NEW: 'Mới gửi', VIEWED: 'Đã xem', REPLIED: 'Đã trả lời' })[
-                  value
-                ] || value,
-            },
-          ]}
-          dataSource={filteredContacts}
-          locale={{ emptyText: 'Không có liên hệ phù hợp điều kiện tìm kiếm.' }}
-        />
-        </>}
-        {contactTab === 'settings' && <>
-          <Form.Item label="Nhãn phần đầu trang" name={['hero', 'eyebrow']}><Input placeholder="LIÊN HỆ VỚI CHÚNG TÔI" /></Form.Item>
-          <Form.Item label="Tiêu đề phần đầu trang" name={['hero', 'title']}><Input placeholder="Chúng Tôi Luôn Sẵn Sàng Phục Vụ" /></Form.Item>
-          <Form.Item label="Mô tả phần đầu trang" name={['hero', 'description']}><TextArea rows={4} showCount maxLength={500} placeholder="Nội dung giới thiệu ngắn hiển thị dưới tiêu đề" /></Form.Item>
-          <Form.List name="quickContacts">{(fields, { add, remove }) => <><Form.Item label="Các thẻ hỗ trợ nhanh"><Button onClick={() => add({ title: '', description: '' })}>Thêm thẻ</Button></Form.Item>{fields.map(field => <Space key={field.key} style={{ display: 'flex', alignItems: 'flex-start' }}><Form.Item {...field} name={[field.name, 'title']} rules={[{ required: true }]}><Input placeholder="Hỗ trợ 24/7" /></Form.Item><Form.Item {...field} name={[field.name, 'description']} rules={[{ required: true }]}><TextArea rows={2} style={{ width: 320 }} placeholder="Tổng đài luôn sẵn sàng" /></Form.Item><Button danger onClick={() => remove(field.name)}>Xóa</Button></Space>)}</>}</Form.List>
-          <Form.List name="workingHoursDetails">{(fields, { add, remove }) => <><Form.Item label="Giờ làm việc chi tiết"><Button onClick={() => add({ department: '', hours: '' })}>Thêm bộ phận</Button></Form.Item>{fields.map(field => <Space key={field.key} style={{ display: 'flex' }}><Form.Item {...field} name={[field.name, 'department']}><Input placeholder="Lễ tân" /></Form.Item><Form.Item {...field} name={[field.name, 'hours']}><Input placeholder="24/7" /></Form.Item><Button danger onClick={() => remove(field.name)}>Xóa</Button></Space>)}</>}</Form.List>
-          <Form.List name="faqs">{(fields, { add, remove }) => <><Form.Item label="Câu hỏi thường gặp"><Button onClick={() => add({ question: '', answer: '' })}>Thêm câu hỏi</Button></Form.Item>{fields.map(field => <div key={field.key} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 12, alignItems: 'flex-start' }}><Form.Item {...field} name={[field.name, 'question']}><TextArea rows={3} showCount maxLength={500} placeholder="Câu hỏi" /></Form.Item><Form.Item {...field} name={[field.name, 'answer']}><TextArea rows={3} showCount maxLength={1500} placeholder="Câu trả lời chi tiết" /></Form.Item><Button danger onClick={() => remove(field.name)}>Xóa</Button></div>)}</>}</Form.List>
-        </>}
+        {contactTab === 'inbox' && (
+          <>
+            <Space wrap style={{ marginBottom: 16 }}>
+              <Input
+                allowClear
+                value={contactQuery}
+                onChange={(event) => setContactQuery(event.target.value)}
+                placeholder="Tìm họ tên, email, điện thoại, chủ đề..."
+                style={{ width: 320 }}
+              />
+              <Select
+                allowClear
+                value={contactStatus || undefined}
+                onChange={(value) => setContactStatus(value || '')}
+                placeholder="Tất cả trạng thái"
+                style={{ width: 180 }}
+                options={[
+                  { value: 'NEW', label: 'Mới gửi' },
+                  { value: 'VIEWED', label: 'Đã xem' },
+                  { value: 'REPLIED', label: 'Đã trả lời' }
+                ]}
+              />
+            </Space>
+            <Table
+              rowKey="id"
+              pagination={{
+                pageSize: 10,
+                showTotal: (total) => `${total} liên hệ`
+              }}
+              onRow={(record) => ({
+                onClick: () => openContact(record),
+                style: { cursor: 'pointer' }
+              })}
+              columns={[
+                {
+                  title: 'Thời gian',
+                  dataIndex: 'createdAt',
+                  width: 180,
+                  render: (v) => (v ? new Date(v).toLocaleString('vi-VN') : '')
+                },
+                { title: 'Họ tên', dataIndex: 'name', ellipsis: true },
+                { title: 'Email', dataIndex: 'email', ellipsis: true },
+                { title: 'Điện thoại', dataIndex: 'phone', ellipsis: true },
+                { title: 'Chủ đề', dataIndex: 'subject', ellipsis: true },
+                { title: 'Nội dung', dataIndex: 'message', ellipsis: true },
+                {
+                  title: 'Trạng thái',
+                  dataIndex: 'status',
+                  width: 120,
+                  render: (value) =>
+                    ({ NEW: 'Mới gửi', VIEWED: 'Đã xem', REPLIED: 'Đã trả lời' })[
+                      value
+                    ] || value
+                }
+              ]}
+              dataSource={filteredContacts}
+              locale={{ emptyText: 'Không có liên hệ phù hợp điều kiện tìm kiếm.' }}
+            />
+          </>
+        )}
+        {contactTab === 'settings' && (
+          <>
+            <Form.Item label="Nhãn phần đầu trang" name={['hero', 'eyebrow']}><Input placeholder="LIÊN HỆ VỚI CHÚNG TÔI"/></Form.Item>
+            <Form.Item label="Tiêu đề phần đầu trang" name={['hero', 'title']}><Input placeholder="Chúng Tôi Luôn Sẵn Sàng Phục Vụ"/></Form.Item>
+            <Form.Item label="Mô tả phần đầu trang" name={['hero', 'description']}><TextArea rows={4} showCount maxLength={500} placeholder="Nội dung giới thiệu ngắn hiển thị dưới tiêu đề"/></Form.Item>
+            <Form.List name="quickContacts">{(fields, { add, remove }) => <><Form.Item label="Các thẻ hỗ trợ nhanh"><Button onClick={() => add({ title: '', description: '' })}>Thêm thẻ</Button></Form.Item>{fields.map(field => <Space key={field.key} style={{ display: 'flex', alignItems: 'flex-start' }}><Form.Item {...field} name={[field.name, 'title']} rules={[{ required: true }]}><Input placeholder="Hỗ trợ 24/7"/></Form.Item><Form.Item {...field} name={[field.name, 'description']} rules={[{ required: true }]}><TextArea rows={2} style={{ width: 320 }} placeholder="Tổng đài luôn sẵn sàng"/></Form.Item><Button danger onClick={() => remove(field.name)}>Xóa</Button></Space>)}</>}</Form.List>
+            <Form.List name="workingHoursDetails">{(fields, { add, remove }) => <><Form.Item label="Giờ làm việc chi tiết"><Button onClick={() => add({ department: '', hours: '' })}>Thêm bộ phận</Button></Form.Item>{fields.map(field => <Space key={field.key} style={{ display: 'flex' }}><Form.Item {...field} name={[field.name, 'department']}><Input placeholder="Lễ tân"/></Form.Item><Form.Item {...field} name={[field.name, 'hours']}><Input placeholder="24/7"/></Form.Item><Button danger onClick={() => remove(field.name)}>Xóa</Button></Space>)}</>}</Form.List>
+            <Form.List name="faqs">{(fields, { add, remove }) => <><Form.Item label="Câu hỏi thường gặp"><Button onClick={() => add({ question: '', answer: '' })}>Thêm câu hỏi</Button></Form.Item>{fields.map(field => <div key={field.key} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 12, alignItems: 'flex-start' }}><Form.Item {...field} name={[field.name, 'question']}><TextArea rows={3} showCount maxLength={500} placeholder="Câu hỏi"/></Form.Item><Form.Item {...field} name={[field.name, 'answer']}><TextArea rows={3} showCount maxLength={1500} placeholder="Câu trả lời chi tiết"/></Form.Item><Button danger onClick={() => remove(field.name)}>Xóa</Button></div>)}</>}</Form.List>
+          </>
+        )}
       </>
     ),
     about: (
       <>
         <Form.Item label="Tiêu đề" name="title">
-          <Input />
+          <Input/>
         </Form.Item>
         <Form.Item label="Nội dung giới thiệu" name="content">
-          <TextArea rows={6} />
+          <TextArea rows={6}/>
         </Form.Item>
       </>
     ),
     service: (
       <>
-        <Form.Item label="Tên dịch vụ" name="name"><Input /></Form.Item>
-        <Form.Item label="Slug URL" name="slug"><Input placeholder="spa-wellness" /></Form.Item>
-        <Form.Item label="Mô tả ngắn" name="summary"><TextArea rows={3} /></Form.Item>
-        <Form.Item label="Nội dung chi tiết" name="content"><TextArea rows={6} /></Form.Item>
-        <Form.Item label="URL ảnh" name="imageUrl"><Input placeholder="/uploads/services/yyyymm/file.jpg" /></Form.Item>
-        <Form.Item label="Nhóm dịch vụ" name="category"><Input placeholder="SPA, RESTAURANT, TRANSFER..." /></Form.Item>
-        <Form.Item label="Thứ tự hiển thị" name="sortOrder"><Input type="number" min={0} /></Form.Item>
-        <Form.Item label="Trạng thái hiển thị" name="isPublished"><Select options={[{ value: true, label: 'Đang hiển thị' }, { value: false, label: 'Ẩn' }]} /></Form.Item>
+        <Form.Item label="Tên dịch vụ" name="name"><Input/></Form.Item>
+        <Form.Item label="Slug URL" name="slug"><Input placeholder="spa-wellness"/></Form.Item>
+        <Form.Item label="Mô tả ngắn" name="summary"><TextArea rows={3}/></Form.Item>
+        <Form.Item label="Nội dung chi tiết" name="content"><TextArea rows={6}/></Form.Item>
+        <Form.Item label="URL ảnh" name="imageUrl"><Input placeholder="/uploads/services/yyyymm/file.jpg"/></Form.Item>
+        <Form.Item label="Nhóm dịch vụ" name="category"><Input placeholder="SPA, RESTAURANT, TRANSFER..."/></Form.Item>
+        <Form.Item label="Thứ tự hiển thị" name="sortOrder"><Input type="number" min={0}/></Form.Item>
+        <Form.Item label="Trạng thái hiển thị" name="isPublished"><Select options={[{ value: true, label: 'Đang hiển thị' }, { value: false, label: 'Ẩn' }]}/></Form.Item>
       </>
     ),
     news: (
@@ -574,13 +577,13 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
     faq: (
       <>
         <Form.Item label="Giờ nhận phòng" name="checkIn">
-          <Input />
+          <Input/>
         </Form.Item>
         <Form.Item label="Giờ trả phòng" name="checkOut">
-          <Input />
+          <Input/>
         </Form.Item>
         <Form.Item label="Chính sách đặt / hủy" name="policy">
-          <TextArea rows={5} />
+          <TextArea rows={5}/>
         </Form.Item>
       </>
     ),
@@ -591,14 +594,14 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
         message="Thư viện tệp"
         description="Tất cả tệp tải lên được lưu trong thư mục wwwroot/uploads."
       />
-    ),
+    )
   }
   return (
     <>
       <Card title={titles[section] || 'Cấu hình hệ thống'}>
         <Form form={form} layout="vertical">
           {panels[active] || (
-            <Alert type="info" message="Chức năng đang được cấu hình." />
+            <Alert type="info" message="Chức năng đang được cấu hình."/>
           )}
           {(active !== 'contact' || contactTab === 'settings') && (
             <Button type="primary" onClick={save} loading={saving}>
@@ -616,18 +619,18 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
             <Space>
               <Tooltip title="Gọi điện">
                 <Button
-                  icon={<PhoneOutlined />}
+                  icon={<PhoneOutlined/>}
                   href={`tel:${selectedContact.phone}`}
                 />
               </Tooltip>
               <Tooltip title="Nhắn tin SMS">
                 <Button
-                  icon={<MessageOutlined />}
+                  icon={<MessageOutlined/>}
                   href={`sms:${selectedContact.phone}`}
                 />
               </Tooltip>
               <Button
-                icon={<CheckOutlined />}
+                icon={<CheckOutlined/>}
                 disabled={selectedContact.status === 'REPLIED'}
                 onClick={() => updateContactStatus(selectedContact, 'REPLIED')}
               >
@@ -635,7 +638,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
               </Button>
               <Button
                 type="primary"
-                icon={<MailOutlined />}
+                icon={<MailOutlined/>}
                 href={`mailto:${selectedContact.email}?subject=${encodeURIComponent(`Phản hồi: ${selectedContact.subject || 'Yêu cầu liên hệ'}`)}`}
               >
                 Trả lời email
@@ -676,7 +679,7 @@ const SystemConfigPage: FC<{ section: string }> = ({ section }) => {
         )}
       </Modal>
       <Modal title="Xem logo" open={previewLogoOpen} footer={null} onCancel={() => setPreviewLogoOpen(false)}>
-        {(logoPreview || form.getFieldValue('logoUrl')) && <img src={logoPreview || form.getFieldValue('logoUrl')} alt="Logo" style={{ width: '100%', maxHeight: 420, objectFit: 'contain' }} />}
+        {(logoPreview || form.getFieldValue('logoUrl')) && <img src={logoPreview || form.getFieldValue('logoUrl')} alt="Logo" style={{ width: '100%', maxHeight: 420, objectFit: 'contain' }}/>}
       </Modal>
     </>
   )

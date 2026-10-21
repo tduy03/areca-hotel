@@ -631,6 +631,19 @@ body:has(.admin-page),
     align-items: center;
     gap: 10px;
   }
+
+  .ant-btn-primary {
+      background: linear-gradient(135deg, #1e4752 0%, #163540 100%) !important;
+      border: none !important;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 8px;
+
+      &:hover {
+        background: linear-gradient(135deg, #e8a700 0%, #c98e00 100%) !important;
+        color: #0A0807 !important;
+      }
+    }
 }
 
 .resort-badge-pill {
@@ -1343,7 +1356,7 @@ body:has(.admin-page),
 
     span {
       font-weight: 600;
-      color: var(--admin-primary);
+      color: var(--admin-white);
       font-size: 14px;
     }
 

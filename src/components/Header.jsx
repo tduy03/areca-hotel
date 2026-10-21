@@ -9,7 +9,7 @@ import {
   FaInstagram,
   FaYoutube,
   FaTwitter,
-  FaPhone,
+  FaPhone
 } from 'react-icons/fa'
 import useWebsiteSettings from '../hooks/useWebsiteSettings'
 
@@ -19,12 +19,12 @@ const NAV_LINKS = [
   {
     label: 'Phòng nghỉ',
     to: '/rooms',
-    children: ['Phòng Superior', 'Phòng Deluxe', 'Phòng Suite', 'Phòng Luxury'],
+    children: ['Phòng Superior', 'Phòng Deluxe', 'Phòng Suite', 'Phòng Luxury']
   },
   { label: 'Dịch vụ', to: '/services' },
   { label: 'Thư viện', to: '/gallery' },
   { label: 'Tin tức', to: '/news' },
-  { label: 'Liên hệ', to: '/contact' },
+  { label: 'Liên hệ', to: '/contact' }
 ]
 
 export default function Header() {
@@ -37,12 +37,12 @@ export default function Header() {
     ? settings.socialLinks
     : []
   const socialIcon = (type) => {
-    if (type === 'facebook') return <FaFacebookF />
-    if (type === 'instagram') return <FaInstagram />
-    if (type === 'youtube') return <FaYoutube />
+    if (type === 'facebook') return <FaFacebookF/>
+    if (type === 'instagram') return <FaInstagram/>
+    if (type === 'youtube') return <FaYoutube/>
     if (type === 'zalo') return <span style={{ fontSize: 10, fontWeight: 700 }}>Zalo</span>
     if (type === 'x') return <span style={{ fontWeight: 700 }}>𝕏</span>
-    return <FaTwitter />
+    return <FaTwitter/>
   }
 
   // Xử lý hiệu ứng scroll
@@ -101,11 +101,11 @@ export default function Header() {
           <div className="header-top-inner">
             <div className="header-contact">
               <span>
-                <FaPhone style={{ color: 'var(--gold)' }} />{' '}
+                <FaPhone style={{ color: 'var(--gold)' }}/>{' '}
                 {settings.primaryPhone || '+84 28 3822 0000'}
               </span>
               <span>
-                <FaEnvelope style={{ color: 'var(--gold)' }} />{' '}
+                <FaEnvelope style={{ color: 'var(--gold)' }}/>{' '}
                 {settings.primaryEmail || 'info@arecaresort.vn'}
               </span>
             </div>
@@ -116,7 +116,7 @@ export default function Header() {
                     { type: 'facebook', url: 'https://facebook.com' },
                     { type: 'instagram', url: 'https://instagram.com' },
                     { type: 'youtube', url: 'https://youtube.com' },
-                    { type: 'x', url: 'https://x.com' },
+                    { type: 'x', url: 'https://x.com' }
                   ]
               ).map((link) => (
                 <a
@@ -141,7 +141,7 @@ export default function Header() {
             {/* Logo */}
             <NavLink to="/" className="logo">
               <div className="logo-icon" style={settings.logoUrl ? { background: 'transparent', boxShadow: 'none', padding: 0 } : undefined}>
-                {settings.logoUrl ? <img src={settings.logoUrl} alt={settings.brandName || 'Logo'} style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <FaCrown />}
+                {settings.logoUrl ? <img src={settings.logoUrl} alt={settings.brandName || 'Logo'} style={{ width: '100%', height: '100%', objectFit: 'contain' }}/> : <FaCrown/>}
               </div>
               <div className="logo-text">
                 <span className="logo-main">
@@ -161,7 +161,7 @@ export default function Header() {
                     onClick={(e) => handleLinkClick(e, link)}
                   >
                     {link.label}
-                    {link.children && <FaChevronDown />}
+                    {link.children && <FaChevronDown/>}
                   </a>
                   {link.children && (
                     <ul className="dropdown">
@@ -170,7 +170,7 @@ export default function Header() {
                           'Phòng Superior': 'superior',
                           'Phòng Deluxe': 'deluxe',
                           'Phòng Suite': 'suite',
-                          'Phòng Luxury': 'luxury',
+                          'Phòng Luxury': 'luxury'
                         }
                         const slug = slugMap[child] || 'superior'
                         return (
@@ -210,9 +210,9 @@ export default function Header() {
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Menu"
               >
-                <span />
-                <span />
-                <span />
+                <span/>
+                <span/>
+                <span/>
               </button>
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function Header() {
       {/* Mobile Nav */}
       <div className={`mobile-nav ${mobileOpen ? 'open' : ''}`}>
         <button className="mobile-close" onClick={() => setMobileOpen(false)}>
-          <FaTimes />
+          <FaTimes/>
         </button>
         <ul>
           {NAV_LINKS.map((link) => (

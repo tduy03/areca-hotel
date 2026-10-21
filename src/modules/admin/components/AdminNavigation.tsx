@@ -13,8 +13,6 @@ interface AdminNavigationProps {
   collapsed?: boolean
 }
 
-const HOTEL_CHILDREN_KEYS: AdminSection[] = ['room-types', 'rooms', 'room-prices', 'room-calendar']
-
 const AdminNavigation: FC<AdminNavigationProps> = ({
   activeSection,
   onChangeSection,

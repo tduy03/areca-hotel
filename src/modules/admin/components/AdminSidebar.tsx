@@ -41,7 +41,7 @@ const AdminSidebar: FC<AdminSidebarProps> = ({
       {/* Brand Header */}
       <div className="brand">
         <div className="brand__mark" title={settings.brandName || 'Areca Resort & Spa'} style={settings.logoUrl ? { background: 'transparent', boxShadow: 'none', padding: 0 } : undefined}>
-          {settings.logoUrl ? <img src={settings.logoUrl} alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <CrownOutlined/>}
+          {settings.logoUrl ? <img src={settings.logoUrl} alt="Logo" style={{ width: '100%', height: '100%', objectFit: 'contain' }}/> : <CrownOutlined/>}
         </div>
         {!collapsed && (
           <div className="brand__text">

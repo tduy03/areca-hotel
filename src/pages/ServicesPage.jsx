@@ -7,7 +7,7 @@ import {
   FaShuttleVan,
   FaCompass,
   FaUserTie,
-  FaArrowRight,
+  FaArrowRight
 } from 'react-icons/fa'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
@@ -25,50 +25,50 @@ export default function ServicesPage({ onNavigateHome }) {
       num: '01',
       title: 'Nhà hàng 5 sao',
       desc: 'Thưởng thức ẩm thực tinh tế và đa dạng tại nhà hàng sang trọng của chúng tôi.',
-      icon: <FaUtensils />,
+      icon: <FaUtensils/>
     },
     {
       num: '02',
       title: 'Dịch Vụ Phòng',
       desc: 'Đội ngũ phục vụ chu đáo, tận tâm, sẵn lòng phục vụ quý khách mọi lúc 24/7',
-      icon: <FaConciergeBell />,
+      icon: <FaConciergeBell/>
     },
     {
       num: '03',
       title: 'Bể bơi ngoài trời',
       desc: 'Thư giãn và tận hưởng không gian xanh mát tại hồ bơi ngoài trời tiện nghi.',
-      icon: <FaSwimmingPool />,
+      icon: <FaSwimmingPool/>
     },
     {
       num: '04',
       title: 'SPA & Wellness',
       desc: 'Cung cấp các liệu pháp spa chất lượng cao và chăm sóc sức khỏe toàn diện.',
-      icon: <FaSpa />,
+      icon: <FaSpa/>
     },
     {
       num: '05',
       title: 'Phòng Hội Nghị',
       desc: 'Không gian chu đáo, tiện nghi và lý tưởng cho các sự kiện quy mô nhỏ đến lớn.',
-      icon: <FaGlassCheers />,
+      icon: <FaGlassCheers/>
     },
     {
       num: '06',
       title: 'Đưa đón',
       desc: 'Quý khách sẽ được chúng tôi sắp xếp xe đưa đón chuyên nghiệp và tận tâm',
-      icon: <FaShuttleVan />,
+      icon: <FaShuttleVan/>
     },
     {
       num: '07',
       title: 'Tour Du Lịch',
       desc: 'Areca Resort tự hào tổ chức các tour du lịch địa phương độc đáo và hấp dẫn',
-      icon: <FaCompass />,
+      icon: <FaCompass/>
     },
     {
       num: '08',
       title: 'Lễ Tân 24/7',
       desc: 'Đội ngũ lễ tân tận tâm và chuyên nghiệp sẵn lòng hỗ trợ quý khách hàng 24/7',
-      icon: <FaUserTie />,
-    },
+      icon: <FaUserTie/>
+    }
   ]
 
   return (
@@ -79,7 +79,7 @@ export default function ServicesPage({ onNavigateHome }) {
           className="page-hero-bg"
           style={{ backgroundImage: "url('/images/about_hero_banner.jpg')" }}
         />
-        <div className="page-hero-overlay" />
+        <div className="page-hero-overlay"/>
         <div className="container page-hero-content">
           <h1 className="page-hero-title">Dịch Vụ</h1>
           <div className="page-breadcrumb">
@@ -121,7 +121,7 @@ export default function ServicesPage({ onNavigateHome }) {
                 type="button"
               >
                 <span>Khám phá</span>
-                <FaArrowRight />
+                <FaArrowRight/>
               </button>
             </div>
 
@@ -155,11 +155,12 @@ export default function ServicesPage({ onNavigateHome }) {
           <div className="services-cards-8-grid">
             {(configuredServices.length
               ? configuredServices.map((item, index) => ({
-                  ...item,
-                  num: String(index + 1).padStart(2, '0'),
-                  title: item.name,
-                  desc: item.summary,
-                  icon: item.imageUrl ? (
+                ...item,
+                num: String(index + 1).padStart(2, '0'),
+                title: item.name,
+                desc: item.summary,
+                icon: item.imageUrl
+                  ? (
                     <img
                       src={item.imageUrl}
                       alt=""
@@ -167,13 +168,14 @@ export default function ServicesPage({ onNavigateHome }) {
                         width: 34,
                         height: 34,
                         objectFit: 'cover',
-                        borderRadius: 4,
+                        borderRadius: 4
                       }}
                     />
-                  ) : (
-                    <FaConciergeBell />
-                  ),
-                }))
+                    )
+                  : (
+                    <FaConciergeBell/>
+                    )
+              }))
               : SERVICES_LIST
             ).map((item) => (
               <div className="service-feature-card" key={item.id || item.num}>

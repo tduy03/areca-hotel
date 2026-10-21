@@ -9,7 +9,7 @@ import {
   FaPhone,
   FaEnvelope,
   FaChevronRight,
-  FaHeart,
+  FaHeart
 } from 'react-icons/fa'
 import useWebsiteSettings from '../hooks/useWebsiteSettings'
 
@@ -19,7 +19,7 @@ const instaImages = [
   '/images/room_suite.jpg',
   '/images/hotel_pool.jpg',
   '/images/hotel_about.jpg',
-  '/images/hero_bg.jpg',
+  '/images/hero_bg.jpg'
 ]
 
 const menuLinks = [
@@ -28,7 +28,7 @@ const menuLinks = [
   { label: 'Phòng nghỉ', href: '#rooms' },
   { label: 'Dịch vụ', href: '#services' },
   { label: 'Tin tức', href: '#blog' },
-  { label: 'Liên hệ', href: '#contact' },
+  { label: 'Liên hệ', href: '#contact' }
 ]
 
 const quickLinks = [
@@ -36,7 +36,7 @@ const quickLinks = [
   { label: 'Dịch vụ', href: '#services' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Latest News', href: '#blog' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Contact Us', href: '#contact' }
 ]
 
 export default function Footer() {
@@ -46,13 +46,12 @@ export default function Footer() {
     ? settings.socialLinks
     : []
   const socialIcon = (type) => {
-    if (type === 'facebook') return <FaFacebookF />
-    if (type === 'instagram') return <FaInstagram />
-    if (type === 'youtube') return <FaYoutube />
-    if (type === 'zalo')
-      return <span style={{ fontWeight: 700, fontSize: 11 }}>Zalo</span>
+    if (type === 'facebook') return <FaFacebookF/>
+    if (type === 'instagram') return <FaInstagram/>
+    if (type === 'youtube') return <FaYoutube/>
+    if (type === 'zalo') { return <span style={{ fontWeight: 700, fontSize: 11 }}>Zalo</span> }
     if (type === 'x') return <span style={{ fontWeight: 700 }}>𝕏</span>
-    return <FaTwitter />
+    return <FaTwitter/>
   }
 
   const handleSubmit = (e) => {
@@ -71,9 +70,9 @@ export default function Footer() {
       <div className="footer-instagram-bar">
         {instaImages.map((src, i) => (
           <div className="insta-item" key={i}>
-            <img src={src} alt={`Instagram ${i + 1}`} />
+            <img src={src} alt={`Instagram ${i + 1}`}/>
             <div className="insta-overlay">
-              <FaInstagram />
+              <FaInstagram/>
             </div>
           </div>
         ))}
@@ -107,7 +106,7 @@ export default function Footer() {
             <div className="footer-col" style={{ textAlign: 'center' }}>
               <div className="footer-logo">
                 <div className="footer-logo-icon" style={settings.logoUrl ? { background: 'transparent', boxShadow: 'none', padding: 0 } : undefined}>
-                  {settings.logoUrl ? <img src={settings.logoUrl} alt={settings.brandName || 'Logo'} style={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : <FaCrown />}
+                  {settings.logoUrl ? <img src={settings.logoUrl} alt={settings.brandName || 'Logo'} style={{ width: '100%', height: '100%', objectFit: 'contain' }}/> : <FaCrown/>}
                 </div>
                 <div className="logo-text">
                   <span className="logo-main">
@@ -129,7 +128,7 @@ export default function Footer() {
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 <button type="submit">
-                  Đăng ký <FaChevronRight />
+                  Đăng ký <FaChevronRight/>
                 </button>
               </form>
               <div className="footer-social">
@@ -139,7 +138,7 @@ export default function Footer() {
                       { type: 'facebook', url: 'https://facebook.com' },
                       { type: 'instagram', url: 'https://instagram.com' },
                       { type: 'youtube', url: 'https://youtube.com' },
-                      { type: 'x', url: 'https://x.com' },
+                      { type: 'x', url: 'https://x.com' }
                     ]
                 ).map((link) => (
                   <a
@@ -175,14 +174,14 @@ export default function Footer() {
               </ul>
               <div className="footer-contact-info">
                 <p>
-                  <FaMapMarkerAlt />{' '}
+                  <FaMapMarkerAlt/>{' '}
                   {settings.address || '123 Lê Lợi, Quận 1, TP. Hồ Chí Minh'}
                 </p>
                 <p>
-                  <FaPhone /> {settings.primaryPhone || '+84 28 3822 0000'}
+                  <FaPhone/> {settings.primaryPhone || '+84 28 3822 0000'}
                 </p>
                 <p>
-                  <FaEnvelope />{' '}
+                  <FaEnvelope/>{' '}
                   {settings.primaryEmail || 'info@arecaresort.vn'}
                 </p>
               </div>
@@ -198,7 +197,7 @@ export default function Footer() {
             {settings.footerCopyright || (
               <>
                 © 2026 VDCD Ninh Bình. Thiết kế với{' '}
-                <FaHeart style={{ color: '#e74c3c' }} /> bởi{' '}
+                <FaHeart style={{ color: '#e74c3c' }}/> bởi{' '}
                 <strong>VDCD Ninh Bình</strong>. All rights reserved.
               </>
             )}
