@@ -21,4 +21,7 @@
     <ProjectReference Include="..\VDCD.Entities\VDCD.Entities.csproj" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <BaseOutputPath>buildcheck\</BaseOutputPath>
+  </PropertyGroup>
 </Project>

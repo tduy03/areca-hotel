@@ -16,6 +16,9 @@ namespace VDCD.Entities.DTO.Response
 		public string? FullName { get; set; }
 		public string? Phone { get; set; }
 		public UserStatus Status { get; set; }
+		public int? DepartmentId { get; set; }
+		public string? DepartmentCode { get; set; }
+		public string? DepartmentName { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
         public List<RoleResponse> Roles { get; set; } = new();
