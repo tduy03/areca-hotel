@@ -11,6 +11,7 @@ import {
   USER_ROLE_OPTIONS,
   USER_STATUS_OPTIONS
 } from '../constants/user.constants'
+import { useDepartmentOptions } from '../hooks/useDepartmentOptions'
 
 import { ICreateUserRequest } from '../types/user.types'
 
@@ -28,6 +29,7 @@ const UserForm: FC<UserFormProps> = ({
   onCancel
 }) => {
   const [form] = Form.useForm()
+  const { options: departmentOptions, loading: departmentLoading } = useDepartmentOptions(true)
 
   return (
     <Form
@@ -141,6 +143,20 @@ const UserForm: FC<UserFormProps> = ({
       >
         <Select
           options={USER_STATUS_OPTIONS}
+        />
+      </Form.Item>
+
+      <Form.Item
+        label="Phòng ban"
+        name="departmentId"
+      >
+        <Select
+          allowClear
+          placeholder="Chọn phòng ban (tùy chọn)"
+          loading={departmentLoading}
+          options={departmentOptions}
+          showSearch
+          optionFilterProp="label"
         />
       </Form.Item>
 

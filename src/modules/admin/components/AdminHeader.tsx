@@ -1,17 +1,19 @@
 import { FC } from 'react'
 import {
   BellOutlined,
-  DownOutlined,
-  MenuFoldOutlined
+  CrownOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  RightOutlined
 } from '@ant-design/icons'
-
-import { Badge, Button } from 'antd'
+import { Badge, Button, Tooltip } from 'antd'
 import { useSelector } from 'react-redux'
 import { getProfile } from 'src/store/selectors'
 
 interface AdminHeaderProps {
   title: string
-  onOpenMenu: () => void
+  collapsed?: boolean
+  onToggleSidebar: () => void
 }
 
 const getInitials = (name?: string): string => {
@@ -26,44 +28,68 @@ const getInitials = (name?: string): string => {
 
 const AdminHeader: FC<AdminHeaderProps> = ({
   title,
-  onOpenMenu
+  collapsed = false,
+  onToggleSidebar
 }) => {
   const profile = useSelector(getProfile)
-  const displayName = profile?.fullName || profile?.name || profile?.userName || ''
+  const displayName = profile?.fullName || profile?.name || profile?.userName || 'Quản trị viên'
+  const roleName = profile?.roles?.[0]?.name || profile?.role || 'Nhân sự quản trị'
   const initials = getInitials(displayName)
 
   return (
-    <header>
-      <Button
-        className="menu-btn"
-        type="text"
-        icon={<MenuFoldOutlined/>}
-        onClick={onOpenMenu}
-      />
+    <header className="admin-header">
+      <div className="header-left">
+        {/* Nút Toggle / Collapse Sidebar */}
+        <Tooltip title={collapsed ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}>
+          <Button
+            className="menu-btn"
+            type="text"
+            icon={collapsed ? <MenuUnfoldOutlined/> : <MenuFoldOutlined/>}
+            onClick={onToggleSidebar}
+            aria-label={collapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
+          />
+        </Tooltip>
 
-      <div className="breadcrumb">
-        <span>
-          Quản trị hệ thống
-        </span>
+        <div className="breadcrumb">
+          <span className="breadcrumb-brand">
+            <CrownOutlined style={{ color: '#e8a700', marginRight: 6 }}/>
+            Areca Resort
+          </span>
 
-        <DownOutlined/>
+          <RightOutlined className="breadcrumb-arrow"/>
 
-        <b>
-          {title}
-        </b>
+          <span className="breadcrumb-parent">Bảng điều khiển</span>
+
+          <RightOutlined className="breadcrumb-arrow"/>
+
+          <b className="breadcrumb-active">
+            {title}
+          </b>
+        </div>
       </div>
 
       <div className="header-right">
-        <Badge dot={false}>
-          <Button
-            type="text"
-            icon={<BellOutlined/>}
-          />
-        </Badge>
+        {/* Thông báo */}
+        <Tooltip title="Thông báo hệ thống">
+          <Badge count={2} size="small" offset={[-2, 4]}>
+            <Button
+              type="text"
+              icon={<BellOutlined/>}
+              className="header-icon-btn"
+            />
+          </Badge>
+        </Tooltip>
 
-        <span className="header-avatar">
-          {initials || 'QT'}
-        </span>
+        {/* Thông tin người dùng */}
+        <div className="header-user-badge">
+          <span className="header-avatar">
+            {initials}
+          </span>
+          <div className="header-user-info">
+            <span className="header-user-name">{displayName}</span>
+            <small className="header-user-role">{roleName}</small>
+          </div>
+        </div>
       </div>
     </header>
   )

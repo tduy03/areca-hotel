@@ -24,6 +24,7 @@ import {
   USER_STATUS_OPTIONS
 } from '../constants/user.constants'
 import { useRoleOptions } from '../hooks/useRoleOptions'
+import { useDepartmentOptions } from '../hooks/useDepartmentOptions'
 import { useUserCrud } from '../hooks/useUserCrud'
 import { IUser, IUserUpdateRequest } from '../types/user.types'
 import { audit } from '../../../utils/audit'
@@ -38,6 +39,7 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
   const [form] = Form.useForm()
   const { getUser, updateUser, loading, detailLoading } = useUserCrud()
   const { options: roleOptions } = useRoleOptions()
+  const { options: departmentOptions, loading: departmentLoading } = useDepartmentOptions()
   const [user, setUser] = useState<IUser | null>(null)
 
   useEffect(() => {
@@ -53,7 +55,8 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
             email: userData.email,
             phone: userData.phone,
             status: userData.status,
-            roleCode: userData.roles?.[0]?.code || undefined
+            roleCode: userData.roles?.[0]?.code || undefined,
+            departmentId: userData.departmentId ?? undefined
           })
         } else {
           notify({ type: ENotify.ERROR, message: 'Không tìm thấy thông tin người dùng' })
@@ -83,6 +86,12 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
         roleCode
       }
 
+      if (values.departmentId !== undefined && values.departmentId !== null) {
+        payload.departmentId = values.departmentId
+      } else if (user?.departmentId != null) {
+        payload.clearDepartment = true
+      }
+
       if (values.password && values.password.trim()) {
         payload.password = values.password.trim()
       }
@@ -107,7 +116,7 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
   if (detailLoading) {
     return (
       <Card style={{ textAlign: 'center', padding: '60px 0' }}>
-        <Spin size="large" tip="Đang tải dữ liệu người dùng..."/>
+        <Spin size="large"><div style={{ padding: '20px 0', color: '#999' }}>Đang tải dữ liệu người dùng...</div></Spin>
       </Card>
     )
   }
@@ -148,7 +157,7 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
       </div>
 
       <Card
-        bordered={false}
+        variant="borderless"
         style={{
           boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
           borderRadius: 8
@@ -257,6 +266,23 @@ const UserEditPage: FC<UserEditPageProps> = ({ userId, onBack, canChangeStatus =
                   options={roleOptions}
                   optionType="button"
                   buttonStyle="solid"
+                />
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} md={12}>
+              <Form.Item
+                label="Phòng ban"
+                name="departmentId"
+                extra="Chọn phòng ban trực thuộc"
+              >
+                <Select
+                  allowClear
+                  placeholder="Chưa phân ban"
+                  loading={departmentLoading}
+                  options={departmentOptions}
+                  showSearch
+                  optionFilterProp="label"
                 />
               </Form.Item>
             </Col>

@@ -55,7 +55,7 @@ const UserTable = ({
       key: 'userName',
       sorter: true,
       render: (v) => (
-        <span style={{ fontWeight: 600, color: '#147b65' }}>{v}</span>
+        <span style={{ fontWeight: 600, color: '#173D2D' }}>{v}</span>
       )
     },
     {
@@ -94,6 +94,18 @@ const UserTable = ({
             ))}
           </Space>
         )
+      }
+    },
+    {
+      title: 'Phòng ban',
+      dataIndex: 'departmentName',
+      key: 'department',
+      filters: [],
+      render: (v: string | null, record) => {
+        if (!record.departmentName) {
+          return <span style={{ color: '#bfbfbf' }}>Chưa phân ban</span>
+        }
+        return <Tag color="geekblue">{record.departmentName}</Tag>
       }
     },
     {
