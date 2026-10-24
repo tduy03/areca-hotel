@@ -1,11 +1,8 @@
 import {
   DeleteOutlined,
-  EditOutlined,
-  EyeOutlined,
-  LockOutlined,
-  UnlockOutlined
+  EditOutlined
 } from '@ant-design/icons'
-import { Button, Popconfirm, Space, Table, Tag, Tooltip } from 'antd'
+import { Avatar, Button, Popconfirm, Space, Table, Tag, Tooltip } from 'antd'
 import type { ColumnsType, TableProps } from 'antd/es/table'
 
 import { IUser } from '../types/user.types'
@@ -19,11 +16,19 @@ interface UserTableProps {
   onTableChange?: TableProps<IUser>['onChange']
   onViewDetail: (user: IUser) => void
   onEdit: (user: IUser) => void
-  onToggleStatus: (user: IUser) => void
   onDelete: (user: IUser) => void
   canUpdate: boolean
-  canChangeStatus: boolean
   canDelete: boolean
+}
+
+// Avatar màu ổn định theo tên (backend chưa lưu ảnh đại diện)
+const avatarColor = (user: IUser) => {
+  if (user.status !== 1) {
+    return '#bfbfbf'
+  }
+  const palette = ['#173D2D', '#123e6b', '#7a4d0f', '#5b2c6f', '#0f5e68']
+  const key = (user.fullName || user.userName || 'U').charCodeAt(0)
+  return palette[key % palette.length]
 }
 
 const UserTable = ({
@@ -35,65 +40,79 @@ const UserTable = ({
   onTableChange,
   onViewDetail,
   onEdit,
-  onToggleStatus,
   onDelete,
   canUpdate,
-  canChangeStatus,
   canDelete
 }: UserTableProps) => {
   const columns: ColumnsType<IUser> = [
     {
       title: 'STT',
       key: 'index',
-      width: 70,
+      width: 48,
       align: 'center',
-      render: (_, __, index) => (page - 1) * pageSize + index + 1
-    },
-    {
-      title: 'Người dùng',
-      dataIndex: 'userName',
-      key: 'userName',
-      sorter: true,
-      render: (v) => (
-        <span style={{ fontWeight: 600, color: '#147b65' }}>{v}</span>
+      render: (_, __, index) => (
+        <span style={{ fontSize: 12, color: '#8c8c8c' }}>
+          {(page - 1) * pageSize + index + 1}
+        </span>
       )
     },
     {
-      title: 'Họ và tên',
+      title: 'Họ tên',
       dataIndex: 'fullName',
       key: 'fullName',
-      sorter: true
+      sorter: true,
+      render: (_, record) => {
+        const roleNames = record.roles?.map((role) => role.name || role.code).filter(Boolean) || []
+
+        return (
+          <div
+            style={{ display: 'flex', alignItems: 'center', gap: 12, cursor: 'pointer' }}
+            title="Click để xem chi tiết"
+            onClick={() => onViewDetail(record)}
+          >
+            <Avatar
+              size={40}
+              style={{ backgroundColor: avatarColor(record), fontWeight: 600, flexShrink: 0 }}
+            >
+              {(record.fullName || record.userName || 'U').charAt(0).toUpperCase()}
+            </Avatar>
+            <div style={{ lineHeight: 1.45, minWidth: 0 }}>
+              <div style={{ fontWeight: 600, color: '#173D2D' }}>
+                {record.fullName || record.userName}
+              </div>
+              {roleNames.length > 0 && (
+                <div style={{ color: '#8c8c8c', fontWeight: 500, fontSize: 12 }}>
+                  {roleNames.join(', ')}
+                </div>
+              )}
+            </div>
+          </div>
+        )
+      }
     },
     {
       title: 'Email',
       dataIndex: 'email',
       key: 'email',
-      render: (v) => v || '—'
+      render: (v: string | null) => v || <span style={{ color: '#bfbfbf' }}>—</span>
     },
     {
       title: 'Số điện thoại',
       dataIndex: 'phone',
       key: 'phone',
-      render: (v) => v || '—'
+      width: 140,
+      render: (v: string | null) => v || <span style={{ color: '#bfbfbf' }}>—</span>
     },
     {
-      title: 'Vai trò',
-      dataIndex: 'roles',
-      key: 'roles',
-      render: (roles: IUser['roles']) => {
-        if (!roles?.length) {
-          return '—'
+      title: 'Phòng ban',
+      dataIndex: 'departmentName',
+      key: 'department',
+      filters: [],
+      render: (v: string | null, record) => {
+        if (!record.departmentName) {
+          return <span style={{ color: '#bfbfbf' }}>Chưa phân ban</span>
         }
-
-        return (
-          <Space wrap size={[0, 4]}>
-            {roles.map((role) => (
-              <Tag color={role.code === 'SUPER_ADMIN' ? 'gold' : 'blue'} key={role.id}>
-                {role.name || role.code}
-              </Tag>
-            ))}
-          </Space>
-        )
+        return <Tag color="geekblue">{record.departmentName}</Tag>
       }
     },
     {
@@ -111,96 +130,56 @@ const UserTable = ({
       }
     },
     {
-      title: 'Ngày tạo',
+      title: 'Ngày tham gia',
       dataIndex: 'createdAt',
       key: 'createdAt',
       sorter: true,
+      width: 130,
       render: (value: string) => {
         if (!value) {
           return '—'
         }
 
-        return new Date(value).toLocaleString('vi-VN')
+        return new Date(value).toLocaleDateString('vi-VN')
       }
     },
     {
       title: 'Thao tác',
       key: 'actions',
-      width: 170,
+      width: 110,
       align: 'center',
-      render: (_, record) => {
-        const isLocked = record.status !== 1
+      render: (_, record) => (
+        <Space size={4}>
+          <Tooltip title="Chỉnh sửa">
+            <Button
+              type="text"
+              size="small"
+              icon={<EditOutlined style={{ color: '#fa8c16' }}/>}
+              disabled={!canUpdate}
+              onClick={() => onEdit(record)}
+            />
+          </Tooltip>
 
-        return (
-          <Space size={4}>
-            <Tooltip title="Xem chi tiết">
+          <Tooltip title="Xóa tài khoản">
+            <Popconfirm
+              title={`Bạn có chắc muốn xóa tài khoản "${record.userName}"?`}
+              description="Hành động này không thể hoàn tác."
+              okText="Xóa"
+              cancelText="Hủy"
+              okButtonProps={{ danger: true }}
+              onConfirm={() => onDelete(record)}
+            >
               <Button
                 type="text"
                 size="small"
-                icon={<EyeOutlined style={{ color: '#1890ff' }}/>}
-                onClick={() => onViewDetail(record)}
+                danger
+                disabled={!canDelete}
+                icon={<DeleteOutlined/>}
               />
-            </Tooltip>
-
-            <Tooltip title="Chỉnh sửa">
-              <Button
-                type="text"
-                size="small"
-                icon={<EditOutlined style={{ color: '#fa8c16' }}/>}
-                disabled={!canUpdate}
-                onClick={() => onEdit(record)}
-              />
-            </Tooltip>
-
-            <Tooltip title={isLocked ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}>
-              <Popconfirm
-                title={
-                  isLocked
-                    ? `Mở khóa tài khoản "${record.userName}"?`
-                    : `Khóa tài khoản "${record.userName}"?`
-                }
-                okText={isLocked ? 'Mở khóa' : 'Khóa'}
-                cancelText="Hủy"
-                onConfirm={() => onToggleStatus(record)}
-              >
-                <Button
-                  type="text"
-                  size="small"
-                  disabled={!canChangeStatus}
-                  icon={
-                    isLocked
-                      ? (
-                        <UnlockOutlined style={{ color: '#52c41a' }}/>
-                        )
-                      : (
-                        <LockOutlined style={{ color: '#ff4d4f' }}/>
-                        )
-                  }
-                />
-              </Popconfirm>
-            </Tooltip>
-
-            <Tooltip title="Xóa tài khoản">
-              <Popconfirm
-                title={`Bạn có chắc muốn xóa tài khoản "${record.userName}"?`}
-                description="Hành động này không thể hoàn tác."
-                okText="Xóa"
-                cancelText="Hủy"
-                okButtonProps={{ danger: true }}
-                onConfirm={() => onDelete(record)}
-              >
-                <Button
-                  type="text"
-                  size="small"
-                  danger
-                  disabled={!canDelete}
-                  icon={<DeleteOutlined/>}
-                />
-              </Popconfirm>
-            </Tooltip>
-          </Space>
-        )
-      }
+            </Popconfirm>
+          </Tooltip>
+        </Space>
+      )
     }
   ]
 

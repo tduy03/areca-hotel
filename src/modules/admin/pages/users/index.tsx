@@ -14,6 +14,7 @@ import { IUser } from './types/user.types'
 import { getProfile } from 'src/store/selectors'
 import { useSelector } from 'react-redux'
 import { useRoleOptions } from './hooks/useRoleOptions'
+import { useDepartmentOptions } from './hooks/useDepartmentOptions'
 import { audit } from '../../utils/audit'
 
 type UserPageView = 'list' | 'create' | 'edit'
@@ -37,17 +38,20 @@ const Users = () => {
     keyword,
     status,
     roleCode,
+    departmentId,
     hasActiveFilters,
     onSearch,
     onStatusChange,
     onRoleChange,
+    onDepartmentChange,
     onTableChange,
     onResetFilters,
     refetch
   } = useUsers()
 
-  const { deleteUser, toggleUserStatus, loading: actionLoading } = useUserCrud()
+  const { deleteUser } = useUserCrud()
   const { options: roleOptions, loading: roleLoading } = useRoleOptions()
+  const { options: departmentOptions, loading: departmentLoading } = useDepartmentOptions()
 
   const handleOpenCreate = () => {
     setView('create')
@@ -61,32 +65,6 @@ const Users = () => {
   const handleViewDetail = (user: IUser) => {
     setSelectedUser(user)
     setDetailModalOpen(true)
-  }
-
-  const handleToggleStatus = async (user: IUser) => {
-    try {
-      await toggleUserStatus(user.id, user.status)
-      const nextStatus = user.status === 1 ? 0 : 1
-      notify({
-        type: ENotify.SUCCESS,
-        message:
-        user.status === 1
-          ? `Đã khóa tài khoản "${user.userName}"`
-          : `Đã mở khóa tài khoản "${user.userName}"`
-      })
-      audit('Người dùng', user.status === 1 ? 'Khóa tài khoản' : 'Mở khóa tài khoản', user.userName)
-      refetch()
-
-      if (selectedUser && selectedUser.id === user.id) {
-        setSelectedUser({ ...selectedUser, status: nextStatus })
-      }
-    } catch (error: any) {
-      notify({
-        type: ENotify.ERROR,
-        message:
-        error?.response?.data?.message || 'Cập nhật trạng thái thất bại'
-      })
-    }
   }
 
   const handleDelete = async (user: IUser) => {
@@ -137,7 +115,12 @@ const Users = () => {
       <div className="page-heading">
         <div>
           <h1>Quản lý người dùng</h1>
-          {/* <p>Quản lý danh sách tài khoản, phân quyền và trạng thái hoạt động.</p> */}
+          <p>Hệ thống quản lý tài khoản nhân sự, phân quyền vai trò và trạng thái hoạt động tại Areca Resort & Spa.</p>
+        </div>
+        <div className="page-heading-stats">
+          <span className="resort-badge-pill">
+            Tổng tài khoản: <strong>{total}</strong>
+          </span>
         </div>
       </div>
 
@@ -159,6 +142,18 @@ const Users = () => {
           style={{ minWidth: 160 }}
           loading={roleLoading}
           options={roleOptions}
+        />
+
+        <Select
+          placeholder="Tất cả phòng ban"
+          allowClear
+          value={departmentId}
+          onChange={onDepartmentChange}
+          style={{ minWidth: 190 }}
+          loading={departmentLoading}
+          options={departmentOptions}
+          showSearch
+          optionFilterProp="label"
         />
 
         <Select
@@ -196,10 +191,8 @@ const Users = () => {
           onTableChange={onTableChange}
           onViewDetail={handleViewDetail}
           onEdit={handleOpenEdit}
-          onToggleStatus={handleToggleStatus}
           onDelete={handleDelete}
           canUpdate={can('USERS_UPDATE')}
-          canChangeStatus={can('USERS_STATUS')}
           canDelete={can('USERS_DELETE')}
         />
       </section>
@@ -207,15 +200,12 @@ const Users = () => {
       <UserDetailModal
         open={detailModalOpen}
         user={selectedUser}
-        loading={actionLoading}
         onClose={() => {
           setDetailModalOpen(false)
           setSelectedUser(null)
         }}
         onEdit={handleOpenEdit}
-        onToggleStatus={handleToggleStatus}
         canUpdate={can('USERS_UPDATE')}
-        canChangeStatus={can('USERS_STATUS')}
       />
     </>
   )

@@ -1,12 +1,26 @@
-import React from 'react'
+import { StrictMode } from 'react'
 import ReactDOM from 'react-dom'
-import 'src/utils/axios.config'
-import App from './App'
-import 'src/styles'
+import { BrowserRouter } from 'react-router-dom'
+import App from './AppSite'
+import AdminApp from './App'
+import './utils/axios.config'
 
-ReactDOM.render(
-  <React.StrictMode>
-    <App/>
-  </React.StrictMode>,
-  document.getElementById('root')
-)
+const isAdminRoute = window.location.pathname.startsWith('/admin')
+
+if (isAdminRoute) {
+  ReactDOM.render(
+    <StrictMode>
+      <AdminApp/>
+    </StrictMode>,
+    document.getElementById('root')
+  )
+} else {
+  ReactDOM.render(
+    <StrictMode>
+      <BrowserRouter>
+        <App/>
+      </BrowserRouter>
+    </StrictMode>,
+    document.getElementById('root')
+  )
+}
