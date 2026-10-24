@@ -15,12 +15,12 @@ using VDCD.Entities.DTO.Request;
 using VDCD.Entities.Entities;
 namespace VDCD.Areas.Admin.Controllers
 {
-	[Authorize]
-	[Route("api/admin/[controller]")]
-	[ApiController]
-	public class UserController : ControllerBase
-	{
-		private readonly IUserService _userService;
+    [Authorize]
+    [Route("api/admin/[controller]")]
+    [ApiController]
+    public class UserController : ControllerBase
+    {
+        private readonly IUserService _userService;
         private readonly IRoleService _roleService;
         private readonly ICurrentUserService _currentUser;
 
@@ -28,11 +28,11 @@ namespace VDCD.Areas.Admin.Controllers
             IUserService userService,
             IRoleService roleService,
             ICurrentUserService currentUser)
-		{
-			_userService = userService;
+        {
+            _userService = userService;
             _roleService = roleService;
             _currentUser = currentUser;
-		}
+        }
 
         [HttpGet]
         public async Task<IActionResult> GetAll([FromQuery] UserFilterRequest filter)
@@ -68,15 +68,15 @@ namespace VDCD.Areas.Admin.Controllers
         }
 
         [HttpGet("{id:int}")]
-		public async Task<IActionResult> Get(int id)
-		{
-			try
-			{
+        public async Task<IActionResult> Get(int id)
+        {
+            try
+            {
                 await Demand("USERS_VIEW");
-				var user = await _userService.GetAsync(id);
+                var user = await _userService.GetAsync(id);
 
-				if (user == null)
-					return NotFound();
+                if (user == null)
+                    return NotFound();
 
                 return Ok(new
                 {
@@ -85,8 +85,8 @@ namespace VDCD.Areas.Admin.Controllers
                     data = user
                 });
             }
-			catch (UnauthorizedAccessException)
-			{
+            catch (UnauthorizedAccessException)
+            {
                 return StatusCode(403, new
                 {
                     status = 403,
@@ -94,14 +94,14 @@ namespace VDCD.Areas.Admin.Controllers
                 });
             }
             catch (Exception ex)
-			{
+            {
                 return StatusCode(500, new
                 {
                     status = 500,
                     message = "Có lỗi xảy ra trên server"
                 });
             }
-		}
+        }
 
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] UserCreateRequest dto)
@@ -121,7 +121,9 @@ namespace VDCD.Areas.Admin.Controllers
                     data = response
                 });
 
-            } catch (UnauthorizedAccessException) {
+            }
+            catch (UnauthorizedAccessException)
+            {
 
                 return StatusCode(403, new
                 {
@@ -212,18 +214,18 @@ namespace VDCD.Areas.Admin.Controllers
         }
 
         [HttpDelete("{id:int}")]
-		public async Task<IActionResult> Delete(int id)
-		{
-			try
-			{
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
                 await Demand("USERS_DELETE");
-				await _userService.DeleteAsync(id);
-				return NoContent();
-			}
-			catch (KeyNotFoundException)
-			{
-				return NotFound();
-			}
+                await _userService.DeleteAsync(id);
+                return NoContent();
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
             catch (UnauthorizedAccessException)
             {
                 return StatusCode(403, new
@@ -232,14 +234,14 @@ namespace VDCD.Areas.Admin.Controllers
                     message = "Forbidden"
                 });
             }
-		}
-		[HttpGet("GetCurrentUser")]
-		[Authorize]
-		public async Task<IActionResult> GetCurrentUser()
-		{
-			var users = await _userService.GetCurrentUser();
-			return Ok(users);
-		}
+        }
+        [HttpGet("GetCurrentUser")]
+        [Authorize]
+        public async Task<IActionResult> GetCurrentUser()
+        {
+            var users = await _userService.GetCurrentUser();
+            return Ok(users);
+        }
 
         private async Task Demand(string permission)
         {
@@ -260,5 +262,5 @@ namespace VDCD.Areas.Admin.Controllers
                 string.IsNullOrWhiteSpace(request.Phone) &&
                 string.IsNullOrWhiteSpace(request.RoleCode);
         }
-	}
+    }
 }

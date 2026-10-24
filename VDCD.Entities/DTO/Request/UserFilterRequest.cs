@@ -40,6 +40,11 @@ namespace VDCD.Entities.DTO.Request
 
         public UserStatus? Status { get; set; }
 
+        /// <summary>
+        /// Lọc theo phòng ban. Giá trị 0/null = tất cả.
+        /// </summary>
+        public int? DepartmentId { get; set; }
+
         public string? RoleCode { get; set; }
 
         public string? SortBy { get; set; } = "CreatedAt";

@@ -34,6 +34,11 @@ namespace VDCD.Entities.DTO.Request
 
         public UserStatus Status { get; set; } = UserStatus.Active;
 
+        /// <summary>
+        /// Mã phòng ban gán cho người dùng (tùy chọn).
+        /// </summary>
+        public int? DepartmentId { get; set; }
+
         [Required(ErrorMessage = "RoleCode không được để trống")]
         public string RoleCode { get; set; } = null!;
 
@@ -66,6 +71,16 @@ namespace VDCD.Entities.DTO.Request
         public string? Phone { get; set; }
 
         public UserStatus? Status { get; set; }
+
+        /// <summary>
+        /// Mã phòng ban muốn gán. Null = giữ nguyên; kết hợp ClearDepartment=true để gỡ phòng ban.
+        /// </summary>
+        public int? DepartmentId { get; set; }
+
+        /// <summary>
+        /// Gỡ phòng ban hiện tại của người dùng (gán thành null).
+        /// </summary>
+        public bool ClearDepartment { get; set; }
 
         public string? RoleCode { get; set; }
 

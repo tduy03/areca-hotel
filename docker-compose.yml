@@ -25,9 +25,25 @@ services:
       - vdcd-hotel-network
     restart: unless-stopped
 
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: vdcd-hotel-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks:
+      - vdcd-hotel-network
+    restart: unless-stopped
+
 networks:
   vdcd-hotel-network:
     driver: bridge
 
 volumes:
   postgres-data:
+  rabbitmq-data:

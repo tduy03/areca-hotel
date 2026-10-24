@@ -37,8 +37,8 @@ namespace VDCD.Business.Service
         // Normal (non-SSO) login: authenticate against local DB only and return an app-issued JWT.
         public async Task<LoginResponse> LoginAsync(LoginRequest request)
         {
-            // 1) Validate user exists in local store
-            var user = _userRepository.Get(true, x => x.UserName == request.UserName);
+            // 1) Validate user exists in local store (cho phép đăng nhập bằng Username hoặc Email)
+            var user = _userRepository.Get(true, x => x.UserName == request.UserName || x.Email == request.UserName);
             if (user == null)
                 throw new UnauthorizedAccessException("Tên đăng nhập hoặc mật khẩu không đúng");
 

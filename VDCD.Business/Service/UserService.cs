@@ -43,6 +43,9 @@ namespace VDCD.Business.Service
                     FullName = x.FullName,
                     Phone = x.Phone,
                     Status = x.Status,
+                    DepartmentId = x.DepartmentId,
+                    DepartmentCode = x.Department != null ? x.Department.Code : null,
+                    DepartmentName = x.Department != null ? x.Department.Name : null,
                     CreatedAt = x.CreatedAt,
                     UpdatedAt = x.UpdatedAt,
                     Roles = x.UserRoles
@@ -109,6 +112,13 @@ namespace VDCD.Business.Service
                 query = query.Where(x => x.UserRoles.Any(ur => ur.Role.Code.ToUpper() == roleCode));
             }
 
+            // Filter by departmentId
+            if (filter.DepartmentId.HasValue && filter.DepartmentId.Value > 0)
+            {
+                var departmentId = filter.DepartmentId.Value;
+                query = query.Where(x => x.DepartmentId == departmentId);
+            }
+
             var totalCount = await query.CountAsync();
 
             // Sorting
@@ -136,6 +146,9 @@ namespace VDCD.Business.Service
                     FullName = x.FullName,
                     Phone = x.Phone,
                     Status = x.Status,
+                    DepartmentId = x.DepartmentId,
+                    DepartmentCode = x.Department != null ? x.Department.Code : null,
+                    DepartmentName = x.Department != null ? x.Department.Name : null,
                     CreatedAt = x.CreatedAt,
                     UpdatedAt = x.UpdatedAt,
                     Roles = x.UserRoles
@@ -218,6 +231,20 @@ namespace VDCD.Business.Service
                 var now = DateTime.UtcNow;
 
                 // =========================
+                // Validate Department
+                // =========================
+
+                Department? department = null;
+                if (request.DepartmentId.HasValue && request.DepartmentId.Value > 0)
+                {
+                    department = await _context.Departments
+                        .FirstOrDefaultAsync(x => x.Id == request.DepartmentId.Value);
+
+                    if (department == null)
+                        throw new InvalidOperationException("Phòng ban không tồn tại");
+                }
+
+                // =========================
                 // Create User
                 // =========================
 
@@ -229,6 +256,7 @@ namespace VDCD.Business.Service
                     FullName = request.FullName?.Trim(),
                     Phone = request.Phone?.Trim(),
                     Status = request.Status,
+                    DepartmentId = department?.Id,
                     CreatedAt = now
                 };
 
@@ -279,6 +307,9 @@ namespace VDCD.Business.Service
                     FullName = user.FullName,
                     Phone = user.Phone,
                     Status = user.Status,
+                    DepartmentId = user.DepartmentId,
+                    DepartmentCode = department?.Code,
+                    DepartmentName = department?.Name,
                     Roles = resolvedRoles
                         .Select(role => new RoleResponse
                         {
@@ -325,6 +356,18 @@ namespace VDCD.Business.Service
 
             if (request.Status.HasValue)
                 user.Status = request.Status.Value;
+
+            // Cập nhật phòng ban: hỗ trợ gán mới hoặc gỡ bỏ (không gửi = giữ nguyên)
+            if (request.ClearDepartment)
+            {
+                user.DepartmentId = null;
+            }
+            else if (request.DepartmentId.HasValue && request.DepartmentId.Value > 0)
+            {
+                if (!await _context.Departments.AnyAsync(x => x.Id == request.DepartmentId.Value))
+                    throw new InvalidOperationException("Phòng ban không tồn tại");
+                user.DepartmentId = request.DepartmentId.Value;
+            }
 
             if (!string.IsNullOrWhiteSpace(request.Password))
             {
@@ -410,6 +453,10 @@ namespace VDCD.Business.Service
                 })
                 .ToListAsync();
 
+            var department = user.DepartmentId.HasValue
+                ? await _context.Departments.AsNoTracking().FirstOrDefaultAsync(x => x.Id == user.DepartmentId.Value)
+                : null;
+
             return new UserRespone
             {
                 Id = user.Id,
@@ -418,6 +465,9 @@ namespace VDCD.Business.Service
                 FullName = user.FullName,
                 Phone = user.Phone,
                 Status = user.Status,
+                DepartmentId = user.DepartmentId,
+                DepartmentCode = department?.Code,
+                DepartmentName = department?.Name,
                 Roles = roles
             };
         }
@@ -528,6 +578,9 @@ namespace VDCD.Business.Service
 				FullName = user.FullName,
 				Phone = user.Phone,
                 Status = user.Status,
+                DepartmentId = user.DepartmentId,
+                DepartmentCode = user.DepartmentCode,
+                DepartmentName = user.DepartmentName,
                 Roles = userRoles,
                 Permissions = permissions
             };
