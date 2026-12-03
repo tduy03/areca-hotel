@@ -1,66 +1,66 @@
 # Areca Hotel — Hotel Management System
 
-Hệ thống quản lý khách sạn full-stack gồm **website đặt phòng** cho khách hàng và **trang quản trị** cho nhân viên. Dự án được xây dựng theo kiến trúc tách biệt Frontend / Backend, giao tiếp qua REST API.
+A full-stack hotel management system consisting of a **customer booking website** and an **admin dashboard**. The project follows a separated Frontend / Backend architecture and communicates over REST APIs.
 
-> Đây là repository monorepo chứa cả FE và BE, được gộp từ hai repository riêng biệt và **giữ nguyên toàn bộ lịch sử commit** của từng phần.
+> This is a monorepo containing both FE and BE, merged from two separate repositories while **preserving the complete Git commit history**.
 
 ---
 
-## Mục lục
+## Table of Contents
 
-- [Tổng quan](#tổng-quan)
-- [Tính năng](#tính-năng)
-- [Kiến trúc](#kiến-trúc)
-- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
-- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
-- [Yêu cầu môi trường](#yêu-cầu-môi-trường)
-- [Hướng dẫn chạy](#hướng-dẫn-chạy)
-- [Cấu hình](#cấu-hình)
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Requirements](#requirements)
+- [Getting Started](#getting-started)
+- [Configuration](#configuration)
 - [API Documentation](#api-documentation)
-- [Bảo mật](#bảo-mật)
-- [Tác giả](#tác-giả)
+- [Security](#security)
+- [Author](#author)
 
 ---
 
-## Tổng quan
+## Overview
 
-**Areca Hotel** là hệ thống quản lý khách sạn đáp ứng hai nhóm người dùng:
+**Areca Hotel** serves two groups of users:
 
-- **Khách hàng**: tìm phòng, xem chi tiết, đặt phòng, thanh toán trực tuyến, đọc tin tức, xem thư viện ảnh và gửi liên hệ.
-- **Nhân viên / Quản trị viên**: quản lý phòng, loại phòng, giá, lịch phòng, đặt phòng, khách hàng, kho, phòng ban, người dùng, phân quyền, thông báo và cấu hình website.
+- **Customers**: browse rooms, view details, book rooms, pay online, read news, explore the gallery, and submit contact requests.
+- **Staff / Administrators**: manage rooms, room types, pricing, room calendar, bookings, customers, inventory, departments, users, permissions, notifications, and website content.
 
-Backend cung cấp RESTful API bảo mật bằng JWT (hỗ trợ SSO qua Keycloak), xử lý thanh toán qua PayOS, gửi thông báo bất đồng bộ qua RabbitMQ (email/SMS) và cache bằng Redis.
+The backend provides secure RESTful APIs with JWT authentication (plus optional Keycloak SSO), PayOS online payments, asynchronous notifications via RabbitMQ (email/SMS), and Redis caching.
 
-## Tính năng
+## Features
 
-### Website khách hàng
+### Customer Website
 
-- Trang chủ, giới thiệu, dịch vụ, thư viện ảnh
-- Danh sách phòng và chi tiết phòng (hỗ trợ ảnh 360°)
-- Đặt phòng, giỏ phòng, thanh toán và tra cứu kết quả đặt phòng
-- Thanh toán trực tuyến qua **PayOS** (QR code)
-- Tin tức / blog, bình luận
-- Liên hệ và form đặt câu hỏi
-- Nội dung động (About, FAQ, Services, Gallery...) quản lý từ admin
-- Giao diện responsive, tối ưu hiển thị mobile
+- Home, About, Services, and Gallery pages
+- Room listing and room detail pages (with 360° images)
+- Room booking, cart, checkout, and booking result lookup
+- Online payment via **PayOS** (QR code)
+- News / blog with comments
+- Contact form and inquiries
+- Dynamic content (About, FAQ, Services, Gallery, etc.) managed from the admin panel
+- Responsive UI optimized for mobile
 
-### Trang quản trị
+### Admin Dashboard
 
-| Nhóm | Chức năng |
+| Module | Capabilities |
 |---|---|
-| Dashboard | Thống kê doanh thu, đặt phòng, công suất phòng |
-| Đặt phòng | Danh sách, chi tiết, check-in / check-out, trạng thái thanh toán |
-| Khách hàng | Hồ sơ khách hàng, lịch sử đặt phòng |
-| Phòng | Quản lý phòng, loại phòng, tiện nghi, ảnh |
-| Lịch phòng | Xem lịch đặt phòng theo ngày |
-| Giá phòng | Giá theo giờ/ngày, cấu hình giá linh hoạt |
-| Vận hành | Kho, vật tư, voucher, dịch vụ bổ sung, bữa sáng |
-| Nhân sự | Phòng ban, người dùng, vai trò và phân quyền |
-| Thông báo | Thông báo đặt phòng, trạng thái gửi email/SMS |
-| Nhật ký | Activity log, lịch sử thao tác hệ thống |
-| Cấu hình | Cấu hình website, SMTP, PayOS, ngân hàng, nội dung trang |
+| Dashboard | Revenue, bookings, and occupancy statistics |
+| Bookings | Listing, details, check-in / check-out, payment status |
+| Customers | Customer profiles and booking history |
+| Rooms | Rooms, room types, amenities, and images |
+| Room Calendar | Booking calendar by date |
+| Room Prices | Hourly/daily pricing with flexible configuration |
+| Operations | Inventory, supplies, vouchers, extra services, breakfast |
+| HR | Departments, users, roles, and permissions |
+| Notifications | Booking notifications and email/SMS delivery status |
+| Activity Logs | System activity and audit history |
+| Settings | Website, SMTP, PayOS, bank account, and page content configuration |
 
-## Kiến trúc
+## Architecture
 
 ```
 ┌─────────────────────────────┐        ┌──────────────────────────────────┐
@@ -81,41 +81,41 @@ Backend cung cấp RESTful API bảo mật bằng JWT (hỗ trợ SSO qua Keyclo
                                             └───────────────────┘
 ```
 
-## Công nghệ sử dụng
+## Tech Stack
 
 ### Backend
 
-| Thành phần | Công nghệ |
+| Component | Technology |
 |---|---|
 | Framework | .NET 8, ASP.NET Core Web API |
 | ORM | Entity Framework Core 8 |
 | Database | PostgreSQL 16 (Npgsql) |
 | Authentication | JWT Bearer, Keycloak SSO |
 | Cache | Redis (StackExchange.Redis) |
-| Message queue | RabbitMQ |
+| Message Queue | RabbitMQ |
 | Payment | PayOS SDK |
-| API docs | Swagger / OpenAPI |
-| Khác | Docker, Docker Compose, Jenkins |
+| API Docs | Swagger / OpenAPI |
+| Other | Docker, Docker Compose, Jenkins |
 
 ### Frontend
 
-| Thành phần | Công nghệ |
+| Component | Technology |
 |---|---|
 | Framework | React 17, TypeScript 4.9 |
-| Build tool | Vite 4 |
+| Build Tool | Vite 4 |
 | UI | Ant Design 5, Tailwind CSS 3, SCSS |
-| State management | Redux, Redux-Saga, Redux-Persist |
+| State Management | Redux, Redux-Saga, Redux-Persist |
 | Routing | React Router 5 |
-| HTTP client | Axios |
-| Khác | Swiper, Pannellum (ảnh 360°), AOS, Jest |
+| HTTP Client | Axios |
+| Other | Swiper, Pannellum (360° images), AOS, Jest |
 
-## Cấu trúc thư mục
+## Project Structure
 
 ```
 areca-hotel/
 ├── backend-hotel/
 │   ├── Areca/                  # ASP.NET Core Web API (controllers, middleware, workers)
-│   ├── Areca.Business/         # Business logic, services, notification
+│   ├── Areca.Business/         # Business logic, services, notifications
 │   ├── Areca.DataAccess/       # DbContext, repositories, EF migrations
 │   ├── Areca.Entities/         # Entities, DTOs, enums
 │   ├── ArecaHotel.sln
@@ -123,12 +123,12 @@ areca-hotel/
 │   └── Dockerfile
 ├── frontend-hotel/
 │   ├── src/
-│   │   ├── pages/              # Các trang public
-│   │   ├── modules/admin/      # Trang quản trị
-│   │   ├── components/         # UI components dùng chung
+│   │   ├── pages/              # Public pages
+│   │   ├── modules/admin/      # Admin dashboard
+│   │   ├── components/         # Shared UI components
 │   │   ├── services/           # API clients
-│   │   ├── store/              # Redux store, sagas
-│   │   └── assets/             # Hình ảnh, styles
+│   │   ├── store/              # Redux store and sagas
+│   │   └── assets/             # Images and styles
 │   ├── public/
 │   ├── package.json
 │   └── Dockerfile
@@ -136,32 +136,32 @@ areca-hotel/
 └── README.md
 ```
 
-## Yêu cầu môi trường
+## Requirements
 
 - [.NET SDK 8.0+](https://dotnet.microsoft.com/download)
-- [Node.js 18+](https://nodejs.org/) và Yarn hoặc npm
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (khuyến nghị cho PostgreSQL/Redis/RabbitMQ)
+- [Node.js 18+](https://nodejs.org/) with Yarn or npm
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (recommended for PostgreSQL/Redis/RabbitMQ)
 - Git
 
-## Hướng dẫn chạy
+## Getting Started
 
 ### 1. Backend
 
 ```bash
 cd backend-hotel
 
-# Tạo file cấu hình từ mẫu
+# Create local configuration from the template
 cp Areca/appsettings.Example.json Areca/appsettings.json
-# Mở Areca/appsettings.json và điền thông tin DB, JWT, PayOS, SMTP...
+# Open Areca/appsettings.json and fill in DB, JWT, PayOS, SMTP settings...
 
-# Khởi động PostgreSQL, Redis, RabbitMQ
+# Start PostgreSQL, Redis, and RabbitMQ
 docker compose up -d
 
-# Restore & cập nhật database
+# Restore dependencies and update the database
 dotnet restore
 dotnet ef database update --project Areca.DataAccess --startup-project Areca
 
-# Chạy API
+# Run the API
 dotnet run --project Areca
 ```
 
@@ -169,78 +169,79 @@ dotnet run --project Areca
 - Swagger: `http://localhost:5214/swagger`
 - HTTPS: `https://localhost:7196`
 
-> Tài khoản quản trị mặc định được seed trong migration `SeedAuthData` (`admin`). Mật khẩu được lưu dưới dạng hash — xem chi tiết trong migration hoặc tạo user mới qua seed.
+> A default admin account (`admin`) is seeded in the `SeedAuthData` migration. The password is stored as a hash — see the migration for details or create a new user through the seed.
 
 ### 2. Frontend
 
 ```bash
 cd frontend-hotel
 
-# Cài dependencies
+# Install dependencies
 yarn install
-# hoặc: npm install
+# or: npm install
 
-# Cấu hình API endpoint
+# Configure the API endpoint
 cp .env.example .env
 
-# Chạy dev server
+# Start the dev server
 yarn dev
 ```
 
 - Frontend: `http://localhost:5173`
-- Mặc định gọi API tại `http://localhost:5214` (có thể đổi qua `VITE_APP_API_DNS` / `VITE_DEV_API_TARGET`).
+- By default it calls the API at `http://localhost:5214` (override with `VITE_APP_API_DNS` / `VITE_DEV_API_TARGET`).
 
-### 3. Chạy bằng Docker (tuỳ chọn)
+### 3. Docker (optional)
 
 ```bash
 cd backend-hotel
 docker compose up -d
 ```
 
-## Cấu hình
+## Configuration
 
-Các giá trị nhạy cảm **không được commit** vào repository. File `Areca/appsettings.json` đã được thêm vào `.gitignore`; chỉ file mẫu `Areca/appsettings.Example.json` được lưu trong repo.
+Sensitive values are **never committed** to the repository. `Areca/appsettings.json` is listed in `.gitignore`; only the template `Areca/appsettings.Example.json` is tracked.
 
-Các nhóm cấu hình chính:
+Main configuration groups:
 
-| Key | Mô tả |
+| Key | Description |
 |---|---|
-| `ConnectionStrings:DefaultConnection` | Kết nối PostgreSQL |
-| `Redis:ConnectionString` | Kết nối Redis |
-| `Jwt:Key/Issuer/Audience` | Cấu hình JWT |
-| `Keycloak:*` | SSO Keycloak (tuỳ chọn) |
-| `PayOS:*` | Thanh toán PayOS |
-| `Smtp:*` | Gửi email thông báo |
-| `RabbitMQ:*` | Hàng đợi thông báo |
+| `ConnectionStrings:DefaultConnection` | PostgreSQL connection |
+| `Redis:ConnectionString` | Redis connection |
+| `Jwt:Key/Issuer/Audience` | JWT configuration |
+| `Keycloak:*` | Keycloak SSO (optional) |
+| `PayOS:*` | PayOS payment gateway |
+| `Smtp:*` | Email notifications |
+| `RabbitMQ:*` | Notification queue |
 
 ## API Documentation
 
-Sau khi chạy backend, truy cập Swagger UI:
+After starting the backend, open Swagger UI:
 
 ```
 http://localhost:5214/swagger
 ```
 
-Các nhóm API chính:
+Main API groups:
 
-- `/api/auth` — đăng nhập, đăng xuất, refresh token
-- `/api/admin/*` — quản trị (bookings, rooms, customers, users, ...)
-- `/api/public/*` — API công khai cho website (phòng, nội dung, đặt phòng)
-- `/api/website-settings` — cấu hình website
+- `/api/auth` — login, logout, token refresh
+- `/api/admin/*` — administration (bookings, rooms, customers, users, ...)
+- `/api/public/*` — public website APIs (rooms, content, bookings)
+- `/api/website-settings` — website configuration
 
-## Bảo mật
+## Security
 
-- Toàn bộ secret đã được tách khỏi source code và **loại bỏ khỏi lịch sử Git**.
-- File cấu hình thật (`appsettings.json`) chỉ tồn tại ở môi trường local.
-- Khi triển khai, nên dùng biến môi trường hoặc secret manager thay vì file cấu hình.
-- Nếu bạn clone repo và chạy thử, hãy tạo `appsettings.json` từ file mẫu.
+- All secrets have been removed from source code and **purged from Git history**.
+- The real configuration file (`appsettings.json`) exists only in the local environment.
+- For deployment, prefer environment variables or a secret manager over configuration files.
+- When cloning the repo, create `appsettings.json` from the template before running the backend.
 
-## Tác giả
+## Author
 
-**Duy** — Backend & Frontend Developer
+**Duy (tduy03)** — Backend & Frontend Developer
 
+- GitHub: [@tduy03](https://github.com/tduy03)
 - Email: [dinhtuanduy1@gmail.com](mailto:dinhtuanduy1@gmail.com)
 
 ---
 
-Nếu dự án hữu ích, hãy ⭐ repository để ủng hộ mình nhé!
+If you find this project useful, please ⭐ the repository!

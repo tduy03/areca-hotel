@@ -1,62 +1,62 @@
 # Areca Hotel — Frontend
 
-Website đặt phòng và trang quản trị của hệ thống **Areca Hotel**, xây dựng bằng **React 17 + TypeScript + Vite**.
+Customer booking website and admin dashboard for the **Areca Hotel** system, built with **React 17 + TypeScript + Vite**.
 
-> Tài liệu đầy đủ về kiến trúc, tính năng và hướng dẫn chạy toàn hệ thống: xem [README gốc](../README.md).
+> For the full architecture, features, and setup guide, see the [root README](../README.md).
 
-## Công nghệ
+## Tech Stack
 
 - React 17, TypeScript 4.9
 - Vite 4
 - Ant Design 5, Tailwind CSS 3, SCSS
 - Redux, Redux-Saga, Redux-Persist
 - React Router 5, Axios
-- Swiper, Pannellum (ảnh 360°), AOS
+- Swiper, Pannellum (360° images), AOS
 - Jest (testing)
 
-## Cấu trúc chính
+## Structure
 
 ```
 src/
-├── pages/              # Trang public: Home, Rooms, Room Detail, News, About, Contact, Cart, Checkout...
+├── pages/              # Public pages: Home, Rooms, Room Detail, News, About, Contact, Cart, Checkout...
 ├── modules/
 │   ├── admin/pages/    # Dashboard, Bookings, Customers, Rooms, Calendar, Prices, Operations, Users...
-│   └── site-info/      # Thông tin website, branding
-├── components/         # Header, Footer, UI dùng chung
+│   └── site-info/      # Website information and branding
+├── components/         # Header, Footer, shared UI
 ├── services/           # API clients
 ├── store/              # Redux store, actions, sagas, reducers
-└── assets/             # Hình ảnh, styles
+└── assets/             # Images and styles
 ```
 
-## Chạy nhanh
+## Quick Start
 
 ```bash
-# Cài dependencies
+# Install dependencies
 yarn install
-# hoặc: npm install
+# or: npm install
 
-# Cấu hình API
+# Configure the API
 cp .env.example .env
-# Sửa VITE_APP_API_DNS / VITE_DEV_API_TARGET nếu backend chạy ở địa chỉ khác
+# Update VITE_APP_API_DNS / VITE_DEV_API_TARGET if the backend runs elsewhere
 
-# Chạy dev server
+# Start the dev server
 yarn dev
 ```
 
 - Frontend: `http://localhost:5173`
-- Mặc định gọi API tại `http://localhost:5214`
+- By default it calls the API at `http://localhost:5214`
 
-## Build production
+## Production Build
 
 ```bash
 yarn build
 ```
 
-Thư mục output: `dist/`.
+Output directory: `dist/`.
 
-## Biến môi trường
+## Environment Variables
 
-| Biến | Mô tả |
+| Variable | Description |
 |---|---|
-| `VITE_APP_API_DNS` | Địa chỉ API backend |
-| `VITE_DEV_API_TARGET` | API target cho Vite dev proxy |
+| `VITE_APP_API_DNS` | Backend API base URL |
+| `VITE_DEV_API_TARGET` | API target for the Vite dev proxy |
