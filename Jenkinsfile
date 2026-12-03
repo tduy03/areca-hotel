@@ -3,13 +3,13 @@ pipeline {
 
     environment {
         HARBOR_URL         = 'harbor.ninhbinhic.vn:8089'
-        HARBOR_PROJECT     = 'vdcd-hotel'
+        HARBOR_PROJECT     = 'areca-hotel'
         BACKEND_IMAGE      = 'backend'
         BACKEND_FULL       = "${HARBOR_URL}/${HARBOR_PROJECT}/${BACKEND_IMAGE}"
-        DEPLOY_DIR         = '/opt/vdcd-hotel'
+        DEPLOY_DIR         = '/opt/areca-hotel'
         APP_DIR            = 'backend-hotel'
         BACKEND_SERVICE    = 'backend'
-        CONTAINER_NAME     = 'vdcd-hotel-backend'
+        CONTAINER_NAME     = 'areca-hotel-backend'
         DOCKER_BUILDKIT    = '1'
     }
 
@@ -46,8 +46,8 @@ pipeline {
                         --exclude='*/bin/' \
                         --exclude='*/obj/' \
                         --exclude='*/publish/' \
-                        --exclude='VDCD/storage/' \
-                        --exclude='VDCD/wwwroot/' \
+                        --exclude='Areca/storage/' \
+                        --exclude='Areca/wwwroot/' \
                         ${WORKSPACE}/ ${DEPLOY_DIR}/${APP_DIR}/
                 """
             }
@@ -150,10 +150,10 @@ pipeline {
 
     post {
         success {
-            echo "VDCD-HOTEL BACKEND DEPLOY THÀNH CÔNG! Build #${env.BUILD_NUMBER} | Image: ${BACKEND_FULL}:${env.IMAGE_TAG}"
+            echo "Areca-HOTEL BACKEND DEPLOY THÀNH CÔNG! Build #${env.BUILD_NUMBER} | Image: ${BACKEND_FULL}:${env.IMAGE_TAG}"
         }
         failure {
-            echo "VDCD-HOTEL Backend deploy thất bại! Build #${env.BUILD_NUMBER}"
+            echo "Areca-HOTEL Backend deploy thất bại! Build #${env.BUILD_NUMBER}"
             sh "docker logs ${CONTAINER_NAME} --tail=50 || true"
         }
         always {

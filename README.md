@@ -1,15 +1,15 @@
-# vdcd-hotel-backend
+# areca-hotel-backend
 
-Base backend khách sạn "VDCD".
+Base backend khách sạn "Areca".
 
 ## Thành phần
 
-- **VDCD** — Web API startup (đăng nhập JWT, quản trị user/role/permission, nhật ký hệ thống, Swagger)
-- **VDCD.Business** — Services: `AuthService`, `UserService`, `RoleService`, `ActivityLogService`, `CacheService`
-- **VDCD.DataAccess** — `AppDbContext` (PostgreSQL/EF Core) + `GenericRepository`
-- **VDCD.Entities** — Entities, DTOs, enums
+- **Areca** — Web API startup (đăng nhập JWT, quản trị user/role/permission, nhật ký hệ thống, Swagger)
+- **Areca.Business** — Services: `AuthService`, `UserService`, `RoleService`, `ActivityLogService`, `CacheService`
+- **Areca.DataAccess** — `AppDbContext` (PostgreSQL/EF Core) + `GenericRepository`
+- **Areca.Entities** — Entities, DTOs, enums
 
 ## Database
 
-- PostgreSQL `vdcd_hotel` (xem `VDCD/appsettings.json`)
+- PostgreSQL `areca_hotel` (xem `Areca/appsettings.json`)
 - Migration: `dotnet ef database update`
