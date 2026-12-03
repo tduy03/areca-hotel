@@ -12,6 +12,11 @@ export const MODULE_LABELS: Record<string, string> = {
   'Cấu hình hệ thống': 'Cấu hình hệ thống',
   'Nhật ký': 'Nhật ký hệ thống',
   'Nhật ký hệ thống': 'Nhật ký hệ thống',
+  'Hạng phòng': 'Hạng phòng',
+  'Tiện nghi': 'Tiện nghi',
+  Phòng: 'Phòng',
+  'Giá phòng': 'Giá phòng',
+  'Calendar phòng': 'Calendar phòng',
   'Hệ thống': 'Hệ thống'
 }
 
@@ -25,6 +30,11 @@ export const MODULE_COLORS: Record<string, string> = {
   'Cấu hình hệ thống': 'geekblue',
   'Nhật ký': 'default',
   'Nhật ký hệ thống': 'default',
+  'Hạng phòng': 'cyan',
+  'Tiện nghi': 'cyan',
+  Phòng: 'green',
+  'Giá phòng': 'orange',
+  'Calendar phòng': 'purple',
   'Hệ thống': 'default'
 }
 
@@ -45,7 +55,11 @@ export const SECTION_MODULES: Record<string, string> = {
   overview: 'Tổng quan',
   users: 'Người dùng',
   permissions: 'Phân quyền',
-  logs: 'Nhật ký hệ thống'
+  logs: 'Nhật ký hệ thống',
+  'room-types': 'Hạng phòng',
+  rooms: 'Phòng',
+  'room-prices': 'Giá phòng',
+  'room-calendar': 'Calendar phòng'
 }
 
 export function sectionModule(section?: string): string {

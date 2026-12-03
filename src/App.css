@@ -1,0 +1,177 @@
+/* =============================================
+   App.css - Additional styles (tabs, lightbox, rooms-tabs)
+   ============================================= */
+
+/* Rooms Tabs */
+.rooms-tabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+.room-tab {
+  padding: 10px 24px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 30px;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.room-tab:hover {
+  background: rgba(255,255,255,0.18);
+  color: var(--white);
+}
+.room-tab.active {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.lightbox-inner {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+}
+.lightbox-inner img {
+  max-height: 80vh;
+  width: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+.lightbox-inner p {
+  color: rgba(255,255,255,0.8);
+  font-size: 15px;
+  margin-top: 16px;
+  font-weight: 500;
+}
+.lightbox-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid rgba(255,255,255,0.2);
+  line-height: 1;
+}
+.lightbox-close:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+/* App reset */
+#root {
+  min-height: 100vh;
+}
+
+/* =========================================================
+   CART ICON BUTTON & BADGE (used in Header)
+   ========================================================= */
+.cart-icon-btn {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 8px;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cart-icon-btn:hover { background: rgba(255,255,255,0.12); }
+.cart-icon-btn svg { font-size: 1.25rem; }
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #c9a84c;
+  color: #fff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  animation: cartBadgePop 0.25s ease;
+}
+@keyframes cartBadgePop {
+  0%   { transform: scale(0.5); }
+  70%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* =========================================================
+   CART TOAST NOTIFICATION
+   ========================================================= */
+.cart-toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  background: linear-gradient(135deg, #173d2d, #2d6a4f);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: cartToastIn 0.35s ease, cartToastOut 0.4s ease 2s forwards;
+  pointer-events: none;
+}
+.cart-toast .toast-icon { font-size: 1.2rem; }
+.cart-toast .toast-link {
+  color: #f0d080;
+  font-weight: 700;
+  text-decoration: underline;
+  pointer-events: auto;
+  cursor: pointer;
+}
+@keyframes cartToastIn {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes cartToastOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+

@@ -3,13 +3,13 @@ pipeline {
 
     environment {
         HARBOR_URL         = 'harbor.ninhbinhic.vn:8089'
-        HARBOR_PROJECT     = 'vdcd-hotel'
+        HARBOR_PROJECT     = 'areca-hotel'
         FRONTEND_IMAGE     = 'frontend'
         FRONTEND_FULL      = "${HARBOR_URL}/${HARBOR_PROJECT}/${FRONTEND_IMAGE}"
-        DEPLOY_DIR         = '/opt/vdcd-hotel'
+        DEPLOY_DIR         = '/opt/areca-hotel'
         APP_DIR            = 'frontend-hotel'
         FRONTEND_SERVICE   = 'frontend'
-        CONTAINER_NAME     = 'vdcd-hotel-frontend'
+        CONTAINER_NAME     = 'areca-hotel-frontend'
         DOCKER_BUILDKIT    = '1'
     }
 
@@ -59,7 +59,7 @@ pipeline {
 
                     docker build \
                         -f ./${APP_DIR}/Dockerfile \
-                        --build-arg VITE_APP_API_DNS="https://backend-vdcd.ninhbinhic.vn/" \
+                        --build-arg VITE_APP_API_DNS="https://backend-areca.ninhbinhic.vn/" \
                         -t ${FRONTEND_FULL}:${env.IMAGE_TAG} \
                         -t ${FRONTEND_FULL}:latest \
                         ./${APP_DIR}/
@@ -140,10 +140,10 @@ pipeline {
 
     post {
         success {
-            echo "✅ VDCD-HOTEL FRONTEND DEPLOY THÀNH CÔNG! Build #${env.BUILD_NUMBER} | Image: ${FRONTEND_FULL}:${env.IMAGE_TAG}"
+            echo "✅ Areca-HOTEL FRONTEND DEPLOY THÀNH CÔNG! Build #${env.BUILD_NUMBER} | Image: ${FRONTEND_FULL}:${env.IMAGE_TAG}"
         }
         failure {
-            echo "❌ VDCD-HOTEL Frontend deploy thất bại! Build #${env.BUILD_NUMBER}"
+            echo "❌ Areca-HOTEL Frontend deploy thất bại! Build #${env.BUILD_NUMBER}"
             sh "docker logs ${CONTAINER_NAME} --tail=50 || true"
         }
         always {

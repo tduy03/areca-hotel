@@ -38,7 +38,7 @@ const SystemLogsPage = () => {
   const [moduleFilter, setModuleFilter] = useState('')
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(20)
-  const [version, setVersion] = useState(0)
+  const [version] = useState(0)
 
   const fetchData = useCallback(async () => {
     setLoading(true)
@@ -138,16 +138,24 @@ const SystemLogsPage = () => {
   ]
 
   return (
-    <div>
-      <div className="system-logs-header">
-        <h1>Nhật ký hệ thống</h1>
+    <div className="logs-page-container">
+      <div className="page-heading">
+        <div>
+          <h1>Nhật ký hoạt động hệ thống</h1>
+          <p>Giám sát lịch sử đăng nhập, thao tác phân quyền và thay đổi dữ liệu tại Areca Resort & Spa.</p>
+        </div>
+        <div className="page-heading-stats">
+          <span className="resort-badge-pill">
+            Tổng bản ghi: <strong>{data?.totalCount ?? 0}</strong>
+          </span>
+        </div>
       </div>
-      <Space style={{ marginBottom: 16, marginTop: 8 }} wrap>
+      <Space style={{ marginBottom: 18, marginTop: 4 }} wrap>
         <Input
           allowClear
           placeholder="Tìm theo hành động, chi tiết..."
           prefix={<SearchOutlined/>}
-          style={{ width: 260 }}
+          style={{ width: 280 }}
           value={search}
           onChange={(event) => {
             setSearch(event.target.value)
@@ -157,7 +165,7 @@ const SystemLogsPage = () => {
         <Select
           allowClear
           placeholder="Lọc theo phân mục"
-          style={{ width: 240 }}
+          style={{ width: 220 }}
           value={moduleFilter || undefined}
           options={Object.keys(MODULE_LABELS).map((key) => ({
             value: key,
@@ -170,9 +178,9 @@ const SystemLogsPage = () => {
         />
         <Button
           icon={<ReloadOutlined/>}
-          onClick={() => window.location.reload()}
+          onClick={() => fetchData()}
         >
-          Tải lại
+          Làm mới
         </Button>
         <Popconfirm
           title="Xóa toàn bộ nhật ký?"

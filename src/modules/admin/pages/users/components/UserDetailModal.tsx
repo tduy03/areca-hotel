@@ -1,14 +1,13 @@
 import { FC } from 'react'
 import {
+  ApartmentOutlined,
   CalendarOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
   EditOutlined,
-  LockOutlined,
   MailOutlined,
   PhoneOutlined,
   SafetyCertificateOutlined,
-  UnlockOutlined,
   UserOutlined
 } from '@ant-design/icons'
 import {
@@ -16,7 +15,6 @@ import {
   Button,
   Descriptions,
   Modal,
-  Popconfirm,
   Space,
   Tag
 } from 'antd'
@@ -26,27 +24,19 @@ import { IUser } from '../types/user.types'
 interface UserDetailModalProps {
   open: boolean
   user: IUser | null
-  loading?: boolean
   onClose: () => void
   onEdit: (user: IUser) => void
-  onToggleStatus: (user: IUser) => void
   canUpdate: boolean
-  canChangeStatus: boolean
 }
 
 const UserDetailModal: FC<UserDetailModalProps> = ({
   open,
   user,
-  loading = false,
   onClose,
   onEdit,
-  onToggleStatus,
-  canUpdate,
-  canChangeStatus
+  canUpdate
 }) => {
   if (!user) return null
-
-  const isLocked = user.status !== 1
 
   return (
     <Modal
@@ -58,26 +48,6 @@ const UserDetailModal: FC<UserDetailModalProps> = ({
         <Button key="close" onClick={onClose}>
           Đóng
         </Button>,
-        <Popconfirm
-          key="status"
-          title={
-            isLocked
-              ? 'Bạn có chắc chắn muốn mở khóa tài khoản này?'
-              : 'Bạn có chắc chắn muốn khóa tài khoản này?'
-          }
-          okText={isLocked ? 'Mở khóa' : 'Khóa'}
-          cancelText="Hủy"
-          onConfirm={() => onToggleStatus(user)}
-        >
-          <Button
-            danger={!isLocked}
-            icon={isLocked ? <UnlockOutlined/> : <LockOutlined/>}
-            loading={loading}
-            disabled={!canChangeStatus}
-          >
-            {isLocked ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}
-          </Button>
-        </Popconfirm>,
         <Button
           key="edit"
           type="primary"
@@ -142,7 +112,7 @@ const UserDetailModal: FC<UserDetailModalProps> = ({
         </Descriptions.Item>
 
         <Descriptions.Item label="Tên đăng nhập">
-          <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#147b65' }}>
+          <span style={{ fontFamily: 'monospace', fontWeight: 600, color: '#123e6b' }}>
             {user.userName}
           </span>
         </Descriptions.Item>
@@ -197,11 +167,24 @@ const UserDetailModal: FC<UserDetailModalProps> = ({
               )}
         </Descriptions.Item>
 
-        <Descriptions.Item label="Ngày tạo">
+        <Descriptions.Item label="Phòng ban">
+          {user.departmentName
+            ? (
+              <Space>
+                <ApartmentOutlined style={{ color: '#8c8c8c' }}/>
+                <Tag color="geekblue">{user.departmentName}</Tag>
+              </Space>
+              )
+            : (
+              <span style={{ color: '#bfbfbf' }}>Chưa phân ban</span>
+              )}
+        </Descriptions.Item>
+
+        <Descriptions.Item label="Ngày tham gia">
           <Space>
             <CalendarOutlined style={{ color: '#8c8c8c' }}/>
             {user.createdAt
-              ? new Date(user.createdAt).toLocaleString('vi-VN')
+              ? new Date(user.createdAt).toLocaleDateString('vi-VN')
               : '—'}
           </Space>
         </Descriptions.Item>

@@ -23,6 +23,7 @@ import {
   USER_STATUS_OPTIONS
 } from '../constants/user.constants'
 import { useRoleOptions } from '../hooks/useRoleOptions'
+import { useDepartmentOptions } from '../hooks/useDepartmentOptions'
 import { useUserCrud } from '../hooks/useUserCrud'
 import { ICreateUserRequest } from '../types/user.types'
 import { audit } from '../../../utils/audit'
@@ -35,7 +36,8 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
   const history = useHistory()
   const [form] = Form.useForm()
   const { createUser, loading } = useUserCrud()
-  const { options: roleOptions, loading: roleLoading } = useRoleOptions()
+  const { options: roleOptions } = useRoleOptions()
+  const { options: departmentOptions, loading: departmentLoading } = useDepartmentOptions(true)
 
   const handleGoBack = () => {
     if (onBack) {
@@ -45,25 +47,36 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
     }
   }
 
+  // Nhân sự đăng nhập bằng Email; userName sinh tự động từ email (backend yêu cầu 3-50 ký tự, duy nhất)
+  const deriveUserName = (email: string) => {
+    if (email.length <= 50) {
+      return email
+    }
+    const local = email.split('@')[0] || 'user'
+    return (local.length >= 3 ? local : `${local}user`).slice(0, 50)
+  }
+
   const handleSubmit = async (values: ICreateUserRequest) => {
     try {
       const roleCode = values.roleCode || ''
+      const email = values.email.trim()
       const payload: ICreateUserRequest = {
-        userName: values.userName.trim(),
+        userName: deriveUserName(email),
         password: values.password.trim(),
-        email: values.email.trim(),
+        email,
         fullName: values.fullName.trim(),
         phone: values.phone.trim(),
         status: values.status,
         roleCodes: roleCode ? [roleCode] : [],
-        roleCode
+        roleCode,
+        departmentId: values.departmentId ?? null
       }
 
       const response = await createUser(payload)
 
       if (response && (response.status === 201 || response.status === 200)) {
         notify({ type: ENotify.SUCCESS, message: response.message || 'Tạo người dùng thành công' })
-        audit('Người dùng', 'Tạo tài khoản', values.fullName || values.userName)
+        audit('Người dùng', 'Tạo tài khoản', values.fullName || email)
         handleGoBack()
       } else {
         notify({ type: ENotify.ERROR, message: response?.message || 'Tạo người dùng thất bại' })
@@ -98,7 +111,7 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
       </div>
 
       <Card
-        bordered={false}
+        variant="borderless"
         style={{
           boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
           borderRadius: 8
@@ -117,32 +130,6 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
           <Row gutter={24}>
             <Col xs={24} md={12}>
               <Form.Item
-                label="Tên đăng nhập (Username)"
-                name="userName"
-                rules={[
-                  { required: true, message: 'Username là bắt buộc' },
-                  { min: 3, message: 'Username phải có ít nhất 3 ký tự' }
-                ]}
-              >
-                <Input placeholder="Nhập username"/>
-              </Form.Item>
-            </Col>
-
-            <Col xs={24} md={12}>
-              <Form.Item
-                label="Mật khẩu"
-                name="password"
-                rules={[
-                  { required: true, message: 'Mật khẩu là bắt buộc' },
-                  { min: 6, message: 'Mật khẩu phải có ít nhất 6 ký tự' }
-                ]}
-              >
-                <Input.Password placeholder="Nhập mật khẩu"/>
-              </Form.Item>
-            </Col>
-
-            <Col xs={24} md={12}>
-              <Form.Item
                 label="Họ và tên"
                 name="fullName"
                 rules={[
@@ -155,12 +142,13 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
 
             <Col xs={24} md={12}>
               <Form.Item
-                label="Email"
+                label="Email (dùng để đăng nhập)"
                 name="email"
                 rules={[
                   { required: true, message: 'Email là bắt buộc' },
                   { type: 'email', message: 'Email không đúng định dạng' }
                 ]}
+                extra="Nhân sự đăng nhập hệ thống bằng email này và mật khẩu được cấp"
               >
                 <Input placeholder="Nhập địa chỉ email"/>
               </Form.Item>
@@ -190,6 +178,19 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
 
             <Col xs={24} md={12}>
               <Form.Item
+                label="Mật khẩu cấp cho nhân sự"
+                name="password"
+                rules={[
+                  { required: true, message: 'Mật khẩu là bắt buộc' },
+                  { min: 6, message: 'Mật khẩu phải có ít nhất 6 ký tự' }
+                ]}
+              >
+                <Input.Password placeholder="Nhập mật khẩu"/>
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} md={12}>
+              <Form.Item
                 label="Vai trò"
                 name="roleCode"
                 rules={[
@@ -203,6 +204,23 @@ const UserCreatePage: FC<UserCreatePageProps> = ({ onBack }) => {
                   options={roleOptions}
                   optionType="button"
                   buttonStyle="solid"
+                />
+              </Form.Item>
+            </Col>
+
+            <Col xs={24} md={12}>
+              <Form.Item
+                label="Phòng ban"
+                name="departmentId"
+                extra="Chọn phòng ban trực thuộc (tùy chọn)"
+              >
+                <Select
+                  allowClear
+                  placeholder="Chọn phòng ban"
+                  loading={departmentLoading}
+                  options={departmentOptions}
+                  showSearch
+                  optionFilterProp="label"
                 />
               </Form.Item>
             </Col>

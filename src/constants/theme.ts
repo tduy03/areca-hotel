@@ -1,8 +1,12 @@
-export const primaryFont = "'Be Vietnam Pro', system-ui, -apple-system, sans-serif"
+export const primaryFont = "'Quicksand', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif"
 
 // colors mapping
 export const Colors = {
-  primary: '#123e6b',
+  primary: '#173D2D',
+  primaryDark: '#0f291e',
+  gold: '#caa372',
+  goldLight: '#d8b78a',
+  cream: '#EFEAD9',
   white: '#fff',
   black: '#000',
   background: '#F9FAFB',
@@ -44,6 +48,9 @@ export const Colors = {
 export const theme = {
   token: {
     fontFamily: primaryFont,
-    colorPrimary: Colors.primary
+    colorPrimary: Colors.primary,
+    colorLink: Colors.primary,
+    colorLinkHover: Colors.gold,
+    borderRadius: 8
   }
 }

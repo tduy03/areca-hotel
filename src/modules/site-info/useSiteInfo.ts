@@ -6,11 +6,11 @@ import DefaultLogo from 'src/assets/images/logo.png'
 
 export const DEFAULT_SITE_INFO: SiteInfo = {
   logoUrl: '',
-  brandName: 'VDCD Hotel',
+  brandName: 'Areca Hotel',
   brandSlogan: 'Hệ thống quản trị khách sạn',
   address: 'Việt Nam',
   phone: '1900 0000',
-  email: 'lienhe@vdcdhotel.vn',
+  email: 'lienhe@arecahotel.vn',
   workingHours: 'Thứ 2 – Chủ nhật: 24/7',
   mapEmbedUrl:
     'https://www.google.com/maps?q=Vietnam&z=7&output=embed',
