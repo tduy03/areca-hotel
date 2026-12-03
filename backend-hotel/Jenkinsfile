@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        HARBOR_URL         = 'harbor.ninhbinhic.vn:8089'
+        HARBOR_URL         = 'harbor.example.com:8089'
         HARBOR_PROJECT     = 'areca-hotel'
         BACKEND_IMAGE      = 'backend'
         BACKEND_FULL       = "${HARBOR_URL}/${HARBOR_PROJECT}/${BACKEND_IMAGE}"

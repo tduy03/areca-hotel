@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        HARBOR_URL         = 'harbor.ninhbinhic.vn:8089'
+        HARBOR_URL         = 'harbor.example.com:8089'
         HARBOR_PROJECT     = 'areca-hotel'
         FRONTEND_IMAGE     = 'frontend'
         FRONTEND_FULL      = "${HARBOR_URL}/${HARBOR_PROJECT}/${FRONTEND_IMAGE}"
@@ -59,7 +59,7 @@ pipeline {
 
                     docker build \
                         -f ./${APP_DIR}/Dockerfile \
-                        --build-arg VITE_APP_API_DNS="https://backend-areca.ninhbinhic.vn/" \
+                        --build-arg VITE_APP_API_DNS="https://api.example.com/" \
                         -t ${FRONTEND_FULL}:${env.IMAGE_TAG} \
                         -t ${FRONTEND_FULL}:latest \
                         ./${APP_DIR}/
