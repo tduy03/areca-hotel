@@ -8,7 +8,7 @@ import path from 'path'
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const apiTarget = (env.VITE_DEV_API_TARGET || env.VITE_APP_API_DNS || 'https://hotel.ninhbinhic.vn').replace(/\/+$/, '')
+  const apiTarget = (env.VITE_DEV_API_TARGET || env.VITE_APP_API_DNS || 'http://localhost:5214').replace(/\/+$/, '')
   return {
     plugins: [
       react(),

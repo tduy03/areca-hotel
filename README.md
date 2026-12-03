@@ -1,16 +1,62 @@
-# React + Vite
+# Areca Hotel — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Website đặt phòng và trang quản trị của hệ thống **Areca Hotel**, xây dựng bằng **React 17 + TypeScript + Vite**.
 
-Currently, two official plugins are available:
+> Tài liệu đầy đủ về kiến trúc, tính năng và hướng dẫn chạy toàn hệ thống: xem [README gốc](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Công nghệ
 
-## React Compiler
+- React 17, TypeScript 4.9
+- Vite 4
+- Ant Design 5, Tailwind CSS 3, SCSS
+- Redux, Redux-Saga, Redux-Persist
+- React Router 5, Axios
+- Swiper, Pannellum (ảnh 360°), AOS
+- Jest (testing)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Cấu trúc chính
 
-## Expanding the Oxlint configuration
+```
+src/
+├── pages/              # Trang public: Home, Rooms, Room Detail, News, About, Contact, Cart, Checkout...
+├── modules/
+│   ├── admin/pages/    # Dashboard, Bookings, Customers, Rooms, Calendar, Prices, Operations, Users...
+│   └── site-info/      # Thông tin website, branding
+├── components/         # Header, Footer, UI dùng chung
+├── services/           # API clients
+├── store/              # Redux store, actions, sagas, reducers
+└── assets/             # Hình ảnh, styles
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Chạy nhanh
+
+```bash
+# Cài dependencies
+yarn install
+# hoặc: npm install
+
+# Cấu hình API
+cp .env.example .env
+# Sửa VITE_APP_API_DNS / VITE_DEV_API_TARGET nếu backend chạy ở địa chỉ khác
+
+# Chạy dev server
+yarn dev
+```
+
+- Frontend: `http://localhost:5173`
+- Mặc định gọi API tại `http://localhost:5214`
+
+## Build production
+
+```bash
+yarn build
+```
+
+Thư mục output: `dist/`.
+
+## Biến môi trường
+
+| Biến | Mô tả |
+|---|---|
+| `VITE_APP_API_DNS` | Địa chỉ API backend |
+| `VITE_DEV_API_TARGET` | API target cho Vite dev proxy |
