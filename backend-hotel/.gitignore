@@ -1,0 +1,15 @@
+.vs/
+bin/
+obj/
+# App settings (chứa secret) - chỉ commit file example
+appsettings.json
+appsettings.*.json
+!appsettings.Example.json
+!appsettings.Development.json
+Uploads/
+storage/
+*.user
+*.pubxml.user
+*.suo
+temp-api-build/
+**/Properties/PublishProfiles/*.pubxml.userbuildcheck/
