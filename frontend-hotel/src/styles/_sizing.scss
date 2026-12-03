@@ -1,0 +1,72 @@
+$spacing: 8;
+$width-values: (); 
+$height-values: (); 
+
+@for $i from 1 through 100 {
+  $width-values: append($width-values, $i);
+  $height-values: append($width-values, $i);
+}
+
+.w {
+    &-full {
+        width: 100%;
+    }
+
+    &-fit {
+        width: fit-content;
+    }
+
+    &-min-fit {
+        min-width: fit-content;
+    }
+
+    &-max-fit {
+        max-width: fit-content;
+    }
+
+    &-screen {
+        width: 100vw;
+    }
+    
+    @each $width in $width-values {
+        &-#{$width} {
+            width: #{$width*$spacing}px;
+        }
+
+        &-min-#{$width} {
+            min-width: #{$width*$spacing}px;
+        }
+
+        &-max-#{$width} {
+            max-width: #{$width*$spacing}px;
+        }
+    }
+}
+
+.h {
+    &-full {
+        height: 100%;
+    }
+
+    &-screen {
+        height: 100vh;
+    }
+
+    &-screen-i {
+        height: 100vh !important;
+    }
+
+    @each $height in $height-values {
+        &-#{$height} {
+            height: #{$height*$spacing}px;
+        }
+
+        &-min-#{$height} {
+            min-height: #{$height*$spacing}px;
+        }
+
+        &-max-#{$height} {
+            max-height: #{$height*$spacing}px;
+        }
+    }
+}

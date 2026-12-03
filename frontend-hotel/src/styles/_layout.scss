@@ -1,0 +1,33 @@
+@import 'src/styles/_mixin.scss';
+@import 'src/styles/_variables.scss';
+
+body {
+  margin: 0;
+  color: var(--text-10);
+  background-color: var(--white);
+  font-family: 'Quicksand', sans-serif;
+  font-size: 14px;
+
+  ::-webkit-scrollbar {
+    position: relative;
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 14px;
+    background: var(--surface);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+
+  @media (max-width: 767px) {
+    padding: 0 16px;
+  }
+}

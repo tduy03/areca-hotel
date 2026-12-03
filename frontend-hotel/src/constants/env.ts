@@ -1,0 +1,5 @@
+export const env = {
+  VITE_APP_API_DNS: import.meta.env.VITE_APP_API_DNS,
+  VITE_APP_API_GEOSERVER: import.meta.env.VITE_APP_API_GEOSERVER,
+  VITE_APP_API_GEOSERVER_DOMAIN: import.meta.env.VITE_APP_API_GEOSERVER_DOMAIN
+}

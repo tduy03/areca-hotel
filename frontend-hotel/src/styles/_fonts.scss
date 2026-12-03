@@ -1,0 +1,15 @@
+// Primary font stack — Be Vietnam Pro (tối ưu tiếng Việt) + Playfair Display (heading sang trọng)
+// Loaded via <link> trong index.html để preconnect nhanh hơn
+
+// Global body font
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}

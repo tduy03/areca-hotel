@@ -1,0 +1,146 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  :global {
+    .ant-picker {
+      padding: 0;
+      padding-right: 8px;
+    }
+
+    .ant-picker-input {
+      padding: 8px 14px;
+      border-radius: 8px;
+      max-width: 102px;
+
+      input {
+        @include font-size(14px);
+
+        &::placeholder {
+          font-weight: 400;
+          color: var(--text-4);
+        }
+
+        &:focus {
+          border-color: var(--primary);
+          box-shadow: unset;
+        }
+      }
+    }
+
+    .ant-picker-disabled {
+      opacity: 0.6;
+    }
+
+    .ant-picker-range-separator {
+      padding: 0 !important;
+    }
+
+    .ant-picker-clear {
+      inset-inline-end: 9px;
+    }
+  }
+}
+
+.preset {
+  position: absolute;
+  top: 0;
+  z-index: 99999;
+  visibility: hidden;
+
+  :global {
+    .ant-picker-input {
+      display: none;
+    }
+
+    .ant-picker-active-bar {
+      display: none;
+    }
+  }
+}
+
+.popup {
+  :global {
+    .ant-picker-presets {
+      padding-left: 16px;
+      width: 160px;
+      height: 360px;
+
+      ul {
+        height: 100%;
+        margin: 0;
+        overflow: hidden !important;
+        border-inline-end: unset;
+
+        li {
+          height: 30px;
+          margin: 0 !important;
+          margin-right: 8px !important;
+          display: flex;
+          align-items: center;
+          color: var(--text-10);
+        }
+      }
+    }
+
+    .ant-picker-panels {
+      border-left: 1px solid var(--black-3);
+      color: var(--text-10) !important;
+
+      button {
+        @include font-size(14px);
+      }
+
+      .ant-picker-panel-has-range {
+        border: unset;
+      }
+    }
+
+    .ant-picker-content {
+      @include font-size(14px);
+    }
+
+    .ant-picker-header-view {
+      color: var(--text-10) !important;
+    }
+
+    .ant-picker-content {
+      th {
+        color: var(--text-10) !important;
+      }
+    }
+
+    .ant-picker-footer-extra {
+      border-left: 1px solid var(--black-3);
+      padding: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+  }
+}
+
+.panel {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    padding: 0 16px 0 8px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--text-10);
+    @include font-size(14px);
+    font-weight: 400;
+
+    &:hover {
+      background-color: var(--surface-8);
+      border-radius: 8px;
+    }
+  }
+}
+
+.panelActive {
+  background-color: var(--surface-8);
+  border-radius: 8px;
+}

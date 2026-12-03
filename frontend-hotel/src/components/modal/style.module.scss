@@ -1,0 +1,36 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  border-radius: 8px;
+
+  :global {
+    .ant-modal-content {
+      padding: 0;
+      border-radius: 8px;
+    }
+
+    .ant-modal-header {
+      height: 56px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--surface-8);
+      background-color: var(--white);
+
+      > div {
+        @include typo(18px, 600);
+        color: var(--text-10);
+      }
+    }
+
+    .ant-modal-body {
+      overflow: hidden;
+      border-radius: 8px;
+    }
+  }
+}
+
+.ant-modal-footer {
+  display: none !important;
+}

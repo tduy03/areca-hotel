@@ -1,0 +1,34 @@
+.container {
+  display: flex;
+  flex-direction: column;
+
+  textarea {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--black-3);
+
+    &::placeholder {
+      font-weight: 400;
+      color: var(--text-4);
+    }
+
+    &:focus {
+      box-shadow: unset;
+    }
+  }
+
+  :global {
+    .ant-input-status-error {
+      border-color: var(--red-2) !important;
+    }
+
+    .ant-input-group-addon {
+      cursor: pointer;
+    }
+
+    .ant-input-disabled {
+      opacity: 0.6;
+      background-color: var(--white);
+    }
+  }
+}

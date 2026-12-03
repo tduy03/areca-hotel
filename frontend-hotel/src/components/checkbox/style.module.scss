@@ -1,0 +1,40 @@
+.container {
+  :global {
+    .ant-checkbox {
+      & + span {
+        color: var(--text-10);
+      }
+    }
+
+    .ant-checkbox-inner {
+      width: 18px;
+      height: 18px;
+    }
+
+    .ant-checkbox .ant-checkbox-inner:after {
+      top: 45%;
+      inset-inline-start: 23.5%;
+    }
+
+    .ant-checkbox-disabled {
+      opacity: 0.6;
+
+      .ant-checkbox-inner {
+        background: var(--white);
+      }
+    }
+
+    .ant-checkbox-checked.ant-checkbox-disabled {
+      opacity: 0.7;
+
+      .ant-checkbox-inner {
+        background: var(--primary);
+        border-color: var(--primary);
+
+        &::after {
+          border-color: var(--white);
+        }
+      }
+    }
+  }
+}

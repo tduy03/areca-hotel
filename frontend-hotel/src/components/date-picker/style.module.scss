@@ -1,0 +1,70 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  :global {
+    .ant-picker {
+      padding: 0;
+      width: 100%;
+      border-color: var(--black-3);
+      box-shadow: unset !important;
+
+      &:hover,
+      &:focus {
+        border-color: var(--primary);
+      }
+    }
+
+    .ant-picker-input {
+      padding: 8px 14px;
+      border-radius: 8px;
+
+      input {
+        @include font-size(14px);
+
+        &::placeholder {
+          font-weight: 400;
+          color: var(--text-4);
+        }
+
+        &:focus {
+          border-color: var(--primary) !important;
+        }
+      }
+    }
+
+    .ant-picker-clear {
+      right: 14px;
+    }
+
+    .ant-picker-disabled {
+      opacity: 0.6;
+      border-color: var(--black-3) !important;
+      background-color: var(--surface-7) !important;
+
+      input {
+        color: var(--text-4) !important;
+      }
+    }
+  }
+}
+
+.popup {
+  :global {
+    .ant-picker-date-panel {
+      button {
+        @include font-size(14px);
+      }
+    }
+
+    .ant-picker-content {
+      @include font-size(14px);
+    }
+
+    .ant-picker-footer {
+      @include font-size(14px);
+    }
+  }
+}

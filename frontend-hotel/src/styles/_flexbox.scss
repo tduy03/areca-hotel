@@ -1,0 +1,107 @@
+.fx {
+  display: flex;
+
+  &-none {
+    display: none;
+  }
+
+  &-1 {
+    flex: 1;
+  }
+
+  &-2 {
+    flex: 2;
+  }
+
+  &-3 {
+    flex: 3;
+  }
+
+  &-4 {
+    flex: 4;
+  }
+
+  &-extend {
+    flex: 1 1 auto;
+  }
+
+  &-row {
+    display: flex;
+    flex-direction: row;
+  }
+
+  &-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &-center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-center-between {
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  $flex-wrap-values: wrap, nowrap, revert, wrap-reverse;
+  @each $flex-wrap in $flex-wrap-values {
+    &-wrap-#{$flex-wrap} {
+      flex-wrap: $flex-wrap;
+    }
+  }
+
+  $align-content-values:
+    center, start, end, flex-start, flex-end, baseline, space-between,
+    space-around, space-evenly, stretch;
+  @each $align-content in $align-content-values {
+    &-ac-#{$align-content} {
+      align-content: $align-content;
+    }
+  }
+
+  $align-items-values:
+    normal, stretch, center, start, end, flex-start, flex-end, baseline;
+  @each $align-items in $align-items-values {
+    &-ai-#{$align-items} {
+      align-items: $align-items;
+    }
+  }
+
+  $align-self-values:
+    auto, normal, center, start, end, self-start, self-end, flex-start,
+    flex-end, baseline, stretch;
+  @each $align-self in $align-self-values {
+    &-as-#{$align-self} {
+      align-self: $align-self;
+    }
+  }
+
+  $justify-content-values:
+    center, start, end, flex-start, flex-end, left, right, normal,
+    space-between, space-around, space-evenly, stretch;
+  @each $justify-content in $justify-content-values {
+    &-jc-#{$justify-content} {
+      justify-content: $justify-content;
+    }
+  }
+
+  $justify-items-values:
+    auto, normal, stretch, center, start, end, flex-start, flex-end, self-start,
+    self-end, left, right;
+  @each $justify-items in $justify-items-values {
+    &-ji-#{$justify-items} {
+      justify-items: $justify-items;
+    }
+  }
+
+  $justify-self-values:
+    auto, normal, stretch, center, start, end, flex-start, flex-end, self-start,
+    self-end, left, right;
+  @each $justify-self in $justify-self-values {
+    &-js-#{$justify-self} {
+      justify-self: $justify-self;
+    }
+  }
+}

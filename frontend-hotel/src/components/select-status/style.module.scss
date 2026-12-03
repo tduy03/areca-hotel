@@ -1,0 +1,68 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  :global {
+    .ant-select-single {
+      width: 100%;
+    }
+
+    .ant-select-selector {
+      height: 40px;
+      min-height: 40px !important;
+      border: 1px solid var(--black-3) !important;
+      border-radius: 8px !important;
+      padding: 0 14px !important;
+      box-shadow: unset !important;
+    }
+
+    .ant-select-selection-item {
+      display: flex;
+      align-items: center;
+      color: var(--black-10);
+      @include font-size(14px);
+    }
+
+    .ant-select-selection-placeholder {
+      display: flex;
+      align-items: center;
+      @include font-size(14px);
+    }
+
+    .ant-select-arrow {
+      color: var(--black);
+    }
+
+    .ant-select-disabled {
+      background-color: var(--surface-7);
+      color: var(--text-4);
+      opacity: 0.4;
+
+      .ant-select-selector {
+        background: unset !important;
+        color: unset !important;
+      }
+
+      .ant-select-selection-item {
+        color: var(--text-10);
+      }
+
+      .ant-select-arrow {
+        color: var(--text-10);
+      }
+    }
+
+    .ant-select:hover .ant-select-selector,
+    .ant-select-open .ant-select-selector {
+      border-color: var(--primary) !important;
+    }
+  }
+}
+
+.circle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

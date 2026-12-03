@@ -1,0 +1,152 @@
+$spacing: 1;
+$size-values: ();
+
+@for $i from 0 through 100 {
+  $size-values: append($size-values, $i);
+}
+
+@each $size in $size-values {
+  // margin
+  .m-#{$size} {
+    margin-top: #{$size * $spacing}px;
+  }
+
+  .m-#{$size}-i {
+    margin-top: #{$size * $spacing}px !important;
+  }
+
+  .mt-#{$size} {
+    margin-top: #{$size * $spacing}px;
+  }
+
+  .mt-#{$size}-i {
+    margin-top: #{$size * $spacing}px !important;
+  }
+
+  .mb-#{$size} {
+    margin-bottom: #{$size * $spacing}px;
+  }
+
+  .mb-#{$size}-i {
+    margin-bottom: #{$size * $spacing}px !important;
+  }
+
+  .ml-#{$size} {
+    margin-left: #{$size * $spacing}px;
+  }
+
+  .ml-#{$size}-i {
+    margin-left: #{$size * $spacing}px !important;
+  }
+
+  .mr-#{$size} {
+    margin-right: #{$size * $spacing}px;
+  }
+
+  .mr-#{$size}-i {
+    margin-right: #{$size * $spacing}px !important;
+  }
+
+  .mx-#{$size} {
+    margin-left: #{$size * $spacing}px;
+    margin-right: #{$size * $spacing}px;
+  }
+
+  .mx-#{$size}-i {
+    margin-left: #{$size * $spacing}px !important;
+    margin-right: #{$size * $spacing}px !important;
+  }
+
+  .my-#{$size} {
+    margin-top: #{$size * $spacing}px;
+    margin-bottom: #{$size * $spacing}px;
+  }
+
+  .my-#{$size}-i {
+    margin-top: #{$size * $spacing}px !important;
+    margin-bottom: #{$size * $spacing}px !important;
+  }
+
+  // padding
+  .p-#{$size} {
+    padding: #{$size * $spacing}px;
+  }
+
+  .p-#{$size}-i {
+    padding: #{$size * $spacing}px !important;
+  }
+
+  .pt-#{$size} {
+    padding-top: #{$size * $spacing}px;
+  }
+
+  .pt-#{$size}-i {
+    padding-top: #{$size * $spacing}px !important;
+  }
+
+  .pb-#{$size} {
+    padding-bottom: #{$size * $spacing}px;
+  }
+
+  .pb-#{$size}-i {
+    padding-bottom: #{$size * $spacing}px !important;
+  }
+
+  .pl-#{$size} {
+    padding-left: #{$size * $spacing}px;
+  }
+
+  .pl-#{$size}-i {
+    padding-left: #{$size * $spacing}px !important;
+  }
+
+  .pr-#{$size} {
+    padding-right: #{$size * $spacing}px;
+  }
+
+  .pr-#{$size}-i {
+    padding-right: #{$size * $spacing}px !important;
+  }
+
+  .px-#{$size} {
+    padding-left: #{$size * $spacing}px;
+    padding-right: #{$size * $spacing}px;
+  }
+
+  .px-#{$size}-i {
+    padding-left: #{$size * $spacing}px !important;
+    padding-right: #{$size * $spacing}px !important;
+  }
+
+  .py-#{$size} {
+    padding-top: #{$size * $spacing}px;
+    padding-bottom: #{$size * $spacing}px;
+  }
+
+  .py-#{$size}-i {
+    padding-top: #{$size * $spacing}px !important;
+    padding-bottom: #{$size * $spacing}px !important;
+  }
+
+  // gap
+  .gap-#{$size} {
+    gap: #{$size * $spacing}px;
+  }
+
+  .gap-#{$size}-i {
+    gap: #{$size * $spacing}px !important;
+  }
+
+  .round-#{$size} {
+    border-radius: #{$size * $spacing}px;
+  }
+
+  .round-#{$size}-i {
+    border-radius: #{$size * $spacing}px !important;
+  }
+
+  .square-#{$size} {
+    width: #{$size * $spacing}px;
+    height: #{$size * $spacing}px;
+  }
+}

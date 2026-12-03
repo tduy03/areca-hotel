@@ -1,0 +1,103 @@
+@import 'src/styles/_typography.scss';
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  &:focus {
+    box-shadow: unset;
+  }
+
+  :global {
+    .ant-select:hover .ant-select-selector,
+    .ant-select-open .ant-select-selector {
+      border-color: var(--primary) !important;
+    }
+
+    .ant-select-open {
+      img {
+        opacity: 0.2;
+      }
+    }
+
+    .ant-select-single {
+      height: auto !important;
+    }
+
+    .ant-select-selection-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      div {
+        display: block;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden !important;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .ant-select-selector {
+      height: 40px;
+      min-height: 40px !important;
+      border: 1px solid var(--black-3) !important;
+      border-radius: 8px !important;
+      padding: 0 14px !important;
+      box-shadow: unset !important;
+    }
+
+    .ant-select-selection-search-input {
+      min-height: 38px !important;
+    }
+
+    .ant-select-selection-item {
+      display: flex;
+      align-items: center;
+      color: var(--text-10);
+      @include font-size(14px);
+    }
+
+    .ant-select-selection-placeholder {
+      display: flex;
+      align-items: center;
+      font-weight: 400;
+      color: var(--text-4);
+    }
+
+    .ant-select-arrow {
+      color: var(--black);
+    }
+
+    .ant-select-status-error > div.ant-select-selector {
+      border-color: var(--red-2) !important;
+    }
+
+    .ant-select-disabled {
+      background-color: var(--surface-7);
+      color: var(--text-4);
+      opacity: 0.4;
+
+      .ant-select-selector {
+        background: unset !important;
+        color: unset !important;
+      }
+    }
+  }
+}
+
+.option {
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    div {
+      display: block;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden !important;
+      text-overflow: ellipsis;
+    }
+  }
+}
